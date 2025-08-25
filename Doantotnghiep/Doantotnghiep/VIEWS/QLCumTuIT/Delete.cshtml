@@ -1,0 +1,51 @@
+﻿@model Doantotnghiep.Models.CumTuIT
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Delete CumTuIT</title>
+    <link href="~/css/delete.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <h2>Xoá</h2>
+        <h3>Bạn có chắc chắn xoá?</h3>
+        <h4>Thông tin chi tiết</h4>
+        <hr />
+        <div>
+            <dl>
+                <dt>@Html.DisplayName("Cụm từ")</dt>
+                <dd>@Html.DisplayFor(model => model.CumTu)</dd>
+
+                <dt>@Html.DisplayName("Nghĩa")</dt>
+                <dd>@Html.DisplayFor(model => model.Nghia)</dd>
+
+                <dt>@Html.DisplayName("Ví dụ")</dt>
+                <dd>@Html.DisplayFor(model => model.ViDu)</dd>
+
+                <dt>@Html.DisplayName("Nghĩa VD")</dt>
+                <dd>@Html.DisplayFor(model => model.NghiaVD)</dd>
+
+                <dt>@Html.DisplayName("Loại cụm từ")</dt>
+                <dd>@Html.DisplayFor(model => model.LoaiCumTu1.TenLoai)</dd>
+            </dl>
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="btn-container">
+                    <input type="submit" value="Xoá" class="btn btn-delete" style="width: auto;" />
+                    <a href="@Url.Action("Index")" class="btn btn-back">Quay lại danh sách</a>
+                </div>
+            }
+        </div>
+        
+    </div>
+</body>
+</html>

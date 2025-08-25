@@ -1,0 +1,211 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Doantotnghiep\\Doantotnghiep\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|d:\\doantotnghiep\\doantotnghiep\\doantotnghiep\\controllers\\tuvungitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\controllers\\tuvungitcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|d:\\doantotnghiep\\doantotnghiep\\doantotnghiep\\controllers\\trangchucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\controllers\\trangchucontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\views\\shared\\_layouthome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\views\\shared\\_layouthome.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\views\\trangchuadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\views\\trangchuadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\views\\cauit\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\views\\cauit\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\views\\cumtuit\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\views\\cumtuit\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\views\\tuvungit\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\views\\tuvungit\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\controllers\\signupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\controllers\\signupcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|D:\\Doantotnghiep\\Doantotnghiep\\doantotnghiep\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2FED9345-B027-443C-AFDD-D41C2AC8E1E3}|Doantotnghiep\\Doantotnghiep.csproj|solutionrelative:doantotnghiep\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 381,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 350,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TuVungITController.cs",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Controllers\\TuVungITController.cs",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Controllers\\TuVungITController.cs",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Controllers\\TuVungITController.cs",
+              "RelativeToolTip": "Doantotnghiep\\Controllers\\TuVungITController.cs",
+              "ViewState": "AgIAAEEAAAAAAAAAAAAqwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-22T22:27:26.095Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TrangchuController.cs",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Controllers\\TrangchuController.cs",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Controllers\\TrangchuController.cs",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Controllers\\TrangchuController.cs",
+              "RelativeToolTip": "Doantotnghiep\\Controllers\\TrangchuController.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-22T22:27:11.659Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "styles.css",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\css\\styles.css",
+              "RelativeDocumentMoniker": "Doantotnghiep\\css\\styles.css",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\css\\styles.css",
+              "RelativeToolTip": "Doantotnghiep\\css\\styles.css",
+              "ViewState": "AgIAACQBAAAAAAAAAAAswDgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-05-05T13:43:25.625Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "_LayoutHome.cshtml",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\Shared\\_LayoutHome.cshtml",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Views\\Shared\\_LayoutHome.cshtml",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\Shared\\_LayoutHome.cshtml",
+              "RelativeToolTip": "Doantotnghiep\\Views\\Shared\\_LayoutHome.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAABAAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-05T13:41:40.774Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\TuVungIT\\Index.cshtml",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Views\\TuVungIT\\Index.cshtml",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\TuVungIT\\Index.cshtml",
+              "RelativeToolTip": "Doantotnghiep\\Views\\TuVungIT\\Index.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAABRwD8AAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-05T13:04:13.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\CumTuIT\\Index.cshtml",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Views\\CumTuIT\\Index.cshtml",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\CumTuIT\\Index.cshtml",
+              "RelativeToolTip": "Doantotnghiep\\Views\\CumTuIT\\Index.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAGBnwD4AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-05T13:04:01.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\CauIT\\Index.cshtml",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Views\\CauIT\\Index.cshtml",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\CauIT\\Index.cshtml",
+              "RelativeToolTip": "Doantotnghiep\\Views\\CauIT\\Index.cshtml",
+              "ViewState": "AgIAAC8AAAAAAAAAAMBdwD4AAABYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-05T13:03:59.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\TrangChuAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Views\\TrangChuAdmin\\Index.cshtml",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\TrangChuAdmin\\Index.cshtml",
+              "RelativeToolTip": "Doantotnghiep\\Views\\TrangChuAdmin\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFQAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-05-04T18:23:36.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "SignupController.cs",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Controllers\\SignupController.cs",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Controllers\\SignupController.cs",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Controllers\\SignupController.cs",
+              "RelativeToolTip": "Doantotnghiep\\Controllers\\SignupController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-22T04:19:59.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "Doantotnghiep\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "D:\\Doantotnghiep\\Doantotnghiep\\Doantotnghiep\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "Doantotnghiep\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-04-20T16:41:38.277Z"
+            }
+          ]
+        },
+        {
+          "DockedHeight": 116,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{007a3a6b-b5b2-454d-a2bd-cf929f989be2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

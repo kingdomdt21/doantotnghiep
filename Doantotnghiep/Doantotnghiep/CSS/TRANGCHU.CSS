@@ -1,0 +1,560 @@
+html {
+    scroll-behavior: smooth; /* Hiệu ứng cuộn mượt mà */
+}
+/* Sidebar */
+.menu-left {
+    width: 20%;
+    background: linear-gradient(to right, #023f7c, #2e6da5);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease-in-out;
+}
+
+    .menu-left.collapsed {
+        width: 100px;
+        margin: 0;
+        padding: 10px 0;
+        align-items: center;
+        text-align: center;
+    }
+
+        .menu-left.collapsed .title, /* ẩn tiêu đề */
+        .menu-left.collapsed .user-info p, /* ẩn chữ Welcome */
+        .menu-left.collapsed .arrow, /* ẩn mũi tên xổ */
+        .menu-left.collapsed .welcome-text,
+        .menu-left.collapsed .sub-menu { /* ẩn chữ menu */
+            display: none;
+        }
+
+        .menu-left.collapsed ~ .content-right .image {
+            height: 900px;
+        }
+
+        .menu-left.collapsed .nav-menu li a {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .menu-left.collapsed li span {
+            font-size: 10px;
+        }
+
+        .menu-left.collapsed .nav-menu > .dropdown {
+            position: relative;
+        }
+
+        .menu-left.collapsed .dropdown .sub-menu {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 100%;
+            min-width: 180px;
+            background: linear-gradient(to right, #023f7c, #2e6da5);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .menu-left.collapsed .dropdown:hover .sub-menu {
+            display: block;
+        }
+
+        .menu-left.collapsed .inside-list li::before {
+            content: none;
+            left: 0;
+        }
+/* User bên trái */
+.user-left {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+
+.avatar1 {
+    width: 50px; /* Đảm bảo avatar không quá nhỏ */
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Menu Sidebar */
+
+.nav-menu li {
+    list-style: none;
+    padding: 15px;
+}
+
+    .nav-menu li a {
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .nav-menu li a:hover {
+            background: #0f3460;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+.inside-list li {
+    list-style: none;
+    position: relative;
+    padding: 15px 15px 15px 30px; /* Thêm padding trái để nhường chỗ cho icon */
+}
+
+    .inside-list li::before {
+        content: "\f111"; /* Mã Unicode của fa-circle */
+        font-family: "Font Awesome 5 Free"; /* Hoặc 6 tùy bản bạn dùng */
+        font-weight: 900; /* Solid style */
+        position: absolute;
+        left: 10px; /* Đặt icon cách trái 10px */
+        top: 50%;
+        transform: translateY(-50%);
+        color: white;
+        font-size: 0.5em; /* Nhỏ hơn một chút cho giống dấu chấm */
+    }
+/* Menu*/
+.hidden {
+    display: none;
+}
+
+.arrow {
+    display: inline-block;
+    margin-left: 50px;
+    /* kích thước tam giác */
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid white; /* Mũi tên xuống */
+    transition: transform 0.3s ease-in-out;
+}
+
+
+/* Nội dung chính */
+.content-right {
+    flex: 1;
+    background: #f4f4f4;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: center; /* Căn giữa nội dung */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    position: relative; /* Để đặt phần user-actions */
+    height: 80px;
+    color: rgb(0, 0, 0);
+    padding: 0 20px;
+}
+
+.content-header {
+    position: relative;
+    z-index: 2; /* Đảm bảo header nằm dưới dropdown */
+    width: 100%;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    position: relative; /* Để đặt phần user-actions */
+    height: 60px;
+    color: rgb(0, 0, 0);
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+    .content-header h1 {
+        font-size: 30px;
+        margin: auto;
+        color: #216fb4;
+        font-family: 'Nunito', sans-serif;
+    }
+
+.toggle-menu {
+    width: auto;
+    background-color: transparent;
+    color: black;
+}
+
+    .toggle-menu:hover {
+        background-color: transparent;
+    }
+
+.content-body {
+    padding: 20px;
+}
+
+.header h1 {
+    font-size: 40px;
+    margin: 0;
+    position: absolute; /* Giữ cố định ở giữa */
+    left: 50%;
+    color: #273d52;
+    transform: translateX(-40%);
+    margin-top: -30px; /* Căn giữa */
+}
+
+/* User bên phải */
+.user-right {
+    position: absolute;
+    top: 5px; /* Điều chỉnh khoảng cách từ trên xuống */
+    right: 10px; /* Đưa avatar sát lề phải */
+    display: flex;
+    align-items: center;
+}
+
+.avatar {
+    width: 50px; /* Kích thước avatar */
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 60px; /* Khoảng cách từ avatar xuống dropdown */
+    right: 0;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    list-style-type: none;
+    padding: 10px;
+    margin: 0;
+    width: 220px;
+    display: none; /* Mặc định ẩn */
+    z-index: 1000; /* Giúp dropdown nổi trên các phần khác */
+}
+
+    .dropdown-menu li {
+        padding: 10px;
+        cursor: pointer;
+    }
+
+        .dropdown-menu li:hover {
+            background-color: #f1f1f1;
+            text-decoration: none;
+        }
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+    .dropdown-menu li a {
+        text-decoration: none;
+        color: black;
+        display: block;
+        padding: 10px;
+    }
+
+
+.TieuDe {
+    margin-bottom: 50px;
+}
+
+.underline {
+    display: inline-block;
+    position: relative;
+    font-size: 28px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #333;
+}
+
+    .underline::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px; /* Khoảng cách gạch dưới */
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(to right, #e6d046, #d2500b); /* Tạo hiệu ứng màu vàng */
+        border-radius: 5px; /* Làm mềm đường gạch */
+    }
+
+.Noidung {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; /* Giúp các thẻ mở rộng đều */
+    flex-wrap: wrap;
+    gap: 20px; /* Giữ khoảng cách giữa các thẻ */
+    min-height: 500px; /* Tạo khoảng trống kéo dài gần footer */
+}
+
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left; /* Để chữ căn đầu dòng */
+    width: 23%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 450px; /* Đảm bảo thẻ có chiều cao lớn */
+    height: auto; /* Cho phép mở rộng nếu nội dung dài */
+}
+
+    .card:hover {
+        box-shadow: 0px 4px 10px rgba(255, 20, 20, 0.2); /* Hiện shadow khi hover */
+        transform: translate(-5px);
+    }
+    /* Thiết lập văn bản */
+    .card h5 {
+        font-size: 16px;
+        color: #333;
+        font-weight: 500;
+        line-height: 1.5;
+        text-align: justify;
+        margin-top: 30px;
+    }
+
+.icon {
+    border-radius: 5px;
+    margin: auto;
+    display: inline-block;
+    margin-top: -10px;
+    margin-bottom: -10px;
+}
+
+.image {
+    background: url('/img/banner.png') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 50px 20px;
+    text-align: center;
+    width: 100%;
+    height: 700px;
+    overflow: hidden;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+    /* Nút "Khám phá ngay" */
+    .image .banner-button {
+        position: absolute;
+        bottom: 20px; /* Đưa nút xuống gần đáy */
+        left: 16%;
+    }
+
+.banner-button button {
+    font-size: 30px;
+    color: white;
+    text-decoration: none;
+    padding: 10px 30px;
+    background-color: #f8a312;
+    border-radius: 5px;
+}
+
+    .banner-button button:hover {
+        background-color: #e7b236;
+    }
+
+.KhamPha {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 50px;
+    margin-left: 20px;
+}
+
+.link-wrapper {
+    text-decoration: none; /* Loại bỏ gạch chân */
+    display: block; /* Đảm bảo <a> chiếm hết không gian của div */
+    color: inherit; /* Đảm bảo màu sắc kế thừa từ div */
+}
+
+.KhamPha > div {
+    position: relative;
+    flex: 1;
+    max-width: 32%;
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    height: 250px; /* Điều chỉnh chiều cao của các ô */
+    cursor: pointer;
+}
+
+
+    /* Áp dụng màu nền khác nhau cho từng ô */
+    .KhamPha > div:nth-child(1) {
+        background-color: #e4d22c; /* Màu vàng cho ô đầu tiên */
+    }
+
+    .KhamPha > div:nth-child(2) {
+        background-color: #8BC34A; /* Màu xanh lá cho ô thứ hai */
+    }
+
+    .KhamPha > div:nth-child(3) {
+        background-color: #ee9165; /* Màu xanh dương cho ô thứ ba */
+    }
+
+.KhamPha h1 {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 35px;
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+}
+
+.KhamPha p {
+    font-size: 25px;
+    color: #ffffff;
+}
+
+.KhamPha .arrow-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 30px;
+    color: #ffffff;
+    cursor: pointer; /* Thêm hiệu ứng chuột khi hover */
+}
+
+.arrow-icon:hover {
+    color: #000000; /* Thay đổi màu khi hover */
+}
+
+#exploreSection {
+    position: relative;
+    padding-top: 0;
+    padding-bottom: 0;
+    background-color: #ffffff;
+    text-align: center;
+    min-height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.DeMuc {
+    margin-top: 50px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+    .DeMuc p {
+        font-family: 'Nunito', sans-serif;
+        display: inline-block;
+        position: relative;
+        font-size: 40px;
+        font-weight: bold;
+        color: #000000;
+    }
+
+        .DeMuc p::after {
+            content: "";
+            width: 60%;
+            height: 3px;
+            background-color: #216fb4;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+            background: linear-gradient(to right, #e6d046, #d2500b);
+            border-radius: 5px;
+        }
+
+.CapNhat {
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    margin-top: 20px;
+}
+
+.image-upload {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: hidden; /* Ẩn phần thừa của ảnh */
+    border: 2px solid #ccc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f4;
+}
+
+    .image-upload img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Cắt ảnh sao cho vừa với hình tròn mà không bị biến dạng */
+        transition: transform 0.3s ease;
+    }
+
+.change-img-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(57, 57, 57, 0.5); /* Nền mờ khi di chuột vào */
+    color: white;
+    padding: 5px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    border: none;
+}
+
+    .change-img-btn:hover {
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+.ThongTinUser {
+    display: flex;
+    flex-direction: column; /* Các input sẽ xếp theo chiều dọc */
+    gap: 15px;
+    flex: 1; /* Cho phép cột này chiếm hết không gian còn lại */
+}
+
+    .ThongTinUser input {
+        width: 400px;
+        height: 40px;
+        padding: 10px;
+        margin: 5px 0;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        outline: none;
+    }
+
+    .ThongTinUser table {
+        width: auto;
+        border-collapse: collapse;
+        table-layout: fixed;
+    }
+
+        .ThongTinUser table td {
+            width: auto;
+            padding: 10px;
+        }
+
+            .ThongTinUser table td label {
+                font-weight: bold;
+            }
+
+.Save button {
+    display: block;
+    margin-left: auto;
+    width: auto;
+    height: 40px;
+    background-color: #6db33f;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}

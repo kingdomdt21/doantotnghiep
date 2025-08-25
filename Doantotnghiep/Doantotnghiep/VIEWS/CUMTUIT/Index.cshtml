@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Doantotnghiep.Models.LoaiCumTu>
+@{
+    ViewBag.Title = "Cụm Từ IT";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+<!--Level, kinh nghiệm  -->
+<div class="level-kinhnghiem">
+    <div class="level">
+        <i class="fa fa-user"> </i>
+        <h2>Level: <span id="level-count">@ViewBag.level</span></h2>
+    </div>
+    <div class="kinhnghiem">
+        <i class="fa fa-star"></i>
+        <h2>Kinh nghiệm: <span id="experience-count">@ViewBag.exp</span></h2>
+    </div>
+</div>
+
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Cụm từ IT", "Index", "CumTuIT")
+</div>
+@using (Html.BeginForm("batdauhoc", "CumTuIT", FormMethod.Post))
+{
+    <div class="hoctu">
+        <h1>Học Cụm Từ IT</h1>
+        <hr>
+        <p>Cụm từ IT giúp bạn giao tiếp chuyên nghiệp hơn khi làm việc với công nghệ. Thay vì chỉ nhớ từng từ riêng lẻ, học theo cụm từ thông dụng sẽ giúp bạn hiểu nhanh và ứng dụng tốt hơn.</p>
+        <div class="luaChon">
+            <div class="soluongTu">
+                <label for="soluong">Số lượng cụm từ 1 lần học: </label>
+                <select name="soluong" id="soluong">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                </select>
+            </div>
+            <div class="hinhThucTraLoi">
+                <label for="hinhThuc">Hình thức trả lời: </label>
+                <select name="hinhThuc" id="hinhThuc">
+                    <option value="1">Chọn 4 đáp án tiếng anh</option>
+                    <option value="2">Chọn 4 đáp án tiếng việt</option>
+                    <option value="3">Nhập đáp án tiếng anh</option>
+                    <option value="4">Nhập đáp án tiếng việt</option>
+                </select>
+            </div>
+        </div>
+
+
+    </div>
+    <!--Bắt đầu học -->
+    <div class="BaiHoc">
+        @foreach (var item in Model)
+        {
+            <div>
+                <div class="header">
+                    <a>@item.TenLoai</a>
+                </div>
+                <hr>
+                <div class="NoiDung">
+
+                    <p>- @item.MoTa</p>
+                </div>
+                <button type="submit" name="idbai" value="@item.ID">Bắt đầu học</button>
+            </div>
+        }
+    </div>
+}

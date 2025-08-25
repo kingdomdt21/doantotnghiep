@@ -1,0 +1,44 @@
+﻿@model Doantotnghiep.Models.CumTuIT
+
+@{
+    ViewBag.Title = "Details";
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details CumTuIT</title>
+    <link href="~/css/details.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <h2>Chi tiết Cụm Từ IT</h2>
+        <h4>Thông tin cụm từ</h4>
+        <hr />
+        <dl>
+            <dt>@Html.Label("Loại cụm từ", new { style = "font-weight: bold;" })</dt>
+            <dd>@Html.DisplayFor(model => model.LoaiCumTu1.TenLoai)</dd>
+
+            <dt>@Html.Label("Cụm từ", new { style = "font-weight: bold;" })</dt>
+            <dd>@Html.DisplayFor(model => model.CumTu)</dd>
+
+            <dt>@Html.Label("Nghĩa", new { style = "font-weight: bold;" })</dt>
+            <dd>@Html.DisplayFor(model => model.Nghia)</dd>
+
+            <dt>@Html.Label("Ví dụ", new { style = "font-weight: bold;" })</dt>
+            <dd>@Html.DisplayFor(model => model.ViDu)</dd>
+
+            <dt>@Html.Label("Nghĩa VD", new { style = "font-weight: bold;" })</dt>
+            <dd>@Html.DisplayFor(model => model.NghiaVD)</dd>
+
+        </dl>
+        <div class="btn-container">
+            @Html.ActionLink("Chỉnh sửa", "Edit", new { id = Model.ID }, new { @class = "btn btn-primary" })
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</body>
+</html>

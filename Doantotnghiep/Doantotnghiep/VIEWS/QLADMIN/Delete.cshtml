@@ -1,0 +1,44 @@
+﻿@model Doantotnghiep.Models.Admin
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Delete</title>
+    <link rel="stylesheet" href="~/css/delete.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Xác nhận xoá</h2>
+        <h3>Bạn chắc chắn muốn xoá chứ ???</h3>
+        <h4>Quản lý tài khoản ADMIN</h4>
+        <hr />
+
+        <dl>
+            <div class="details-group">
+                <dt>@Html.DisplayName("Tên tài khoản")</dt>
+                <dd>@Html.DisplayFor(model => model.tenTaiKhoan)</dd>
+            </div>
+            <div class="details-group">
+                <dt>@Html.DisplayName("Mật khẩu")</dt>
+                <dd>@Html.DisplayFor(model => model.matKhau)</dd>
+            </div>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="btn-container">
+                <input type="submit" value="Xoá" class="btn btn-delete" style="width: auto;" />
+                <a href="@Url.Action("Index")" class="btn btn-back">Quay lại danh sách</a>
+            </div>
+        }
+    </div>
+</body>
+</html>
+

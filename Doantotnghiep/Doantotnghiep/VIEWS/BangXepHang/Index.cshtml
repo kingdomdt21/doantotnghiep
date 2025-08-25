@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Doantotnghiep.Models.NguoiDung>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+<link rel="stylesheet" href="~/css/Note.css">
+<link rel="stylesheet" href="~/css/TimKiemThanhVien.css">
+<script src="~/js/xuly.js" defer></script>
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Bảng xếp hạng", "Index", "BangXepHang")
+</div>
+<div class="hoctu">
+    <div class="ThongTin">
+        <h1>Bảng xếp hạng</h1>
+    </div>
+    <p>Hãy kết nối bạn bè mở rộng mạng lưới mối quan hệ, cùng nhau học tập và chia sẻ kiến thức về IT!</p>
+
+    <div class="search">
+        <input type="text" id="timKiemTu" placeholder="Nhập tên cần tìm">
+        <button class="TimKiem">Tìm kiếm</button>
+    </div>
+
+    <table class="table-thanhvien" id="bangDaHoc">
+        <colgroup>
+            <!-- điều chỉnh từng ô -->
+            <col width="100">
+            <col width="200">
+            <col width="120">
+            <col width="100">
+            <col width="100">
+        </colgroup>
+        <tr>
+            <th>Avatar</th>
+            <th>Họ và tên</th>
+            <th>Ngày sinh</th>
+            <th>Level</th>
+            <th>Điểm kinh nghiệm</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><img src="~/img/@item.AvatarURL" alt="Alternate Text" /></td>
+                <td>@item.HoTen</td>
+                <td>@Html.DisplayFor(m => item.NgaySinh)</td>
+                <td>@item.CapDo</td>
+                <td>@item.DiemKinhNghiem</td>
+            </tr>
+        }
+
+
+    </table>
+
+
+
+</div>
+

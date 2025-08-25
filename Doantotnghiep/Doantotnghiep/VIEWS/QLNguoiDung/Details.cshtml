@@ -1,0 +1,105 @@
+﻿@model Doantotnghiep.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Details";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết</title>
+    <link rel="stylesheet" href="~/css/details.css" />
+    <style>
+        dd {
+            padding: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Chi tiết</h2>
+        <h4>Chi tiết người dùng</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.Label("Tên đăng nhập", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.TenDangNhap)
+            </dd>
+
+            <dt>
+                @Html.Label("Mật khẩu", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.MatKhau)
+            </dd>
+
+            <dt>
+                @Html.Label("Email", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Email)
+            </dd>
+
+            <dt>
+                @Html.Label("Họ và tên", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.HoTen)
+            </dd>
+
+            <dt>
+                @Html.Label("Ngày sinh", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NgaySinh)
+            </dd>
+
+            <dt>
+                @Html.Label("Ảnh đại diện", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                <img src="~/img/@Model.AvatarURL" width="200" />
+            </dd>
+
+            <dt>
+                @Html.Label("Cấp độ", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.CapDo)
+            </dd>
+
+            <dt>
+                @Html.Label("Điểm kinh nghiệm", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.DiemKinhNghiem)
+            </dd>
+
+            <dt>
+                @Html.Label("Ngày đăng ký", new { style = "font-weight: bold;" })
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.NgayDangKy)
+            </dd>
+
+        </dl>
+        <div class="btn-container">
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+</body>
+</html>

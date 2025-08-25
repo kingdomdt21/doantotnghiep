@@ -1,0 +1,172 @@
+﻿@model IEnumerable<Doantotnghiep.Models.NguoiDung>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN IT-SPECIFIC ENGLISH</title>
+    <link rel="icon" href="~/img/te-Photoroom2.png" type="image/png">
+    <link rel="stylesheet" href="~/css/styles.css">
+    <!-- Thêm FontAwesome (là thư viện icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Thư viện font chữ -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        <!--Nội dung bên trái -->
+        <div class="left-content">
+            <h1 class="Tieude">LEARN IT-SPECIFIC ENGLISH</h1>
+            <h1 class="Tieudephu">Nền tảng học tiếng Anh chuyên ngành<br> Công nghệ thông tin</h1>
+        </div>
+
+
+
+        <!-- Nội dung bên phải -->
+        <div class="right-content">
+            <!-- Banner chứa logo -->
+            <div class="banner">
+                <img src="~/img/te-Photoroom2.png" alt="logo">
+            </div>
+
+            <!-- Bảng đăng nhập -->
+            <div class="login-box">
+                <h2>Đăng nhập</h2>
+                @if (!string.IsNullOrEmpty(ViewBag.error))
+                {
+                    <div class="alert">@ViewBag.error</div>
+                }
+
+                @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+                {
+                    <div class="input-group">
+                        <label for="username">Tên đăng nhập:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Mật khẩu:</label>
+                        <div class="position-relative">
+                            <input type="password" id="pass" name="password" required>
+                            <i class="far fa-eye position-absolute" id="eye-icon"></i>
+                        </div>
+                        
+                    </div>
+                        <button type="submit">Đăng nhập</button>
+
+                        <p>Quên mật khẩu? <a href="@Url.Action("QuenMatKhau", "MatKhau")">Lấy lại mật khẩu</a></p>
+                        <p>Chưa có tài khoản? <a href="@Url.Action("Index", "Signup")">Đăng ký</a></p>
+                        }
+                    </div>
+
+            <!-- Bảng icon -->
+            <div class="icon">
+                <!--nút chính sách bảo mật-->
+                <a href="@Url.Action("ChinhSachBaoMat")" class="icon-item">
+                    <i class="fa-solid fa-lock"></i>
+
+
+                </a>
+                <!--nút chính sách trang wed-->
+                <a href="@Url.Action("ChinhSachTrangWeb")" class="icon-item">
+                    <i class="fa-solid fa-file-contract"></i>
+
+                </a>
+                <!--nút liên hệ-->
+                <a href="https://forms.gle/UbEFmE6wNaVoFbd56" target="_blank" class="icon-item">
+                    <i class="fa-solid fa-envelope"></i>
+
+                </a>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <!-- nội dung dưới 1  -->
+    <div class="bottom-section">
+        <p class="bottom-text">
+            Xuất phát từ mong muốn: <br>
+            "Tôi đang cần một ứng dụng học Tiếng Anh thực tế về lĩnh vực Công Nghệ Thông Tin,
+            chứ không phải một ứng dụng luyện thi TOEIC."
+        </p>
+    </div>
+    <hr>
+    <!-- nội dung dưới 2  -->
+    <div class="bottom-section2">
+        <div class="anh_bottom-section2">
+            <img src="~/img/anh_bottom-section2.jpg" alt="anh_bottom-sectio2">
+        </div>
+        <div class="text">
+            <h1 class="text1">Những từ, cụm từ, và câu có thể sử dụng trong chuyên ngành CNTT</h1>
+            <p class="text2">Chúng tôi đã tập hợp những từ, cụm từ, và câu văn mà những kỹ sư công nghệ thông tin thường sử dụng trong môi trường làm việc thực tế, cũng như những từ thường được sử dụng trong các ngôn ngữ lập trình, hay những cụm từ, câu văn có thể sử dụng để xác nhận tiến độ, tin nhắn sử dụng khi commit source, ...</p>
+        </div>
+
+    </div>
+    <hr>
+    <!-- nội dung dưới 3  -->
+    <div class="bottom-section3">
+        <div class="text">
+            <h1 class="text1">Học bất cứ khi nào, bất cứ nơi đâu chỉ cần có thời gian rảnh</h1>
+            <p class="text2">Ứng dụng thích hợp cho cả máy tính và điện thoại. Với một chút thời gian rãnh bạn có thể học tiếng Anh IT vào bất cứ lúc nào, và ở bất kỳ nơi đâu mà bạn muốn.</p>
+        </div>
+        <div class="anh_bottom-section3">
+            <img src="~/img/anh_bottom-section3.jpg" alt="anh_bottom-sectio2">
+        </div>
+    </div>
+    <hr>
+
+    <!-- nội dung dưới 4  -->
+    <div class="bottom-section4">
+        <div class="anh_bottom-section4">
+            <img src="~/img/anh_bottom-section4.jpg" alt="anh_bottom-sectio2">
+        </div>
+        <div class="text">
+            <h1 class="text1">Việc học tiếng Anh sẽ trở nên hiệu quả hơn khi sử dụng phương pháp rèn luyện não bộ.</h1>
+            <p class="text2">
+                Trên màn hình, bạn sẽ học theo từng câu một.
+                Theo cơ chế ghi nhớ của bộ não, những câu hỏi sẽ được lặp lại trong một khoảng thời gian đủ để trí nhớ của bạn có thể ghi nhớ thật vững chắc.
+            </p>
+        </div>
+
+    </div>
+
+
+    <footer class="footer">
+        <a href="Login.html" class="link">Global IT English </a> © Developed by <a class="lienhe" href="https://www.facebook.com/letien212" target="_blank"> @@_LeTien_</a> and
+        <span>@@_TrinhToan_</span>
+    </footer>
+
+</body>
+
+</html>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function () {
+        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/67d059732c7ab91909ff2b3c/1im2tqrbv';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+    })();
+    document.addEventListener("DOMContentLoaded", function () {
+        const input = document.getElementById('pass');
+        const icon = document.getElementById('eye-icon');
+
+        if (input && icon) {
+            icon.addEventListener("click", function () {
+                const isPassword = input.type === "password";
+                input.type = isPassword ? "text" : "password";
+
+                // Đổi icon
+                icon.classList.toggle("fa-eye");
+                icon.classList.toggle("fa-eye-slash");
+            });
+        }
+    });
+</script>
+<!--End of Tawk.to Script-->

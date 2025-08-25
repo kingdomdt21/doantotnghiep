@@ -1,0 +1,102 @@
+﻿@model IEnumerable<Doantotnghiep.Models.NguoiDung>
+@{
+    Layout = null;
+
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEARN IT-SPECIFIC ENGLISH</title>
+    <link rel="icon" href="~/img/te-Photoroom2.png" type="image/png">
+    <link rel="stylesheet" href="~/css/styles.css">
+
+    <!-- Thêm FontAwesome (là thư viện icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Thư viện font chữ -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+
+    <!-- Thêm CSS -->
+    <link rel="stylesheet" href="~/css/ChinhSach.css">
+    <link rel="stylesheet" href="~/css/DangKi.css">
+
+    <!-- Thêm JS -->
+    <script src="~/js/ChatBox.js"></script>
+    <script src="~/js/DangKi.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+
+<body>
+    <div class="CS_container">
+        <!-- logo -->
+        <div class="logo_container">
+            <a href="Login.html"><img src="~/img/te-Photoroom2.png" alt="logo"></a>
+        </div>
+
+        <!-- Bảng đăng kí -->
+        @using (Html.BeginForm("Index", "Signup", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="DangKi">
+                <h2>Đăng kí tài khoản</h2>
+                <div class="TenDangNhap">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" name="user" id="user" placeholder="Tên đăng nhập">
+                    <span class="availability-message error" id="errorTenDangNhap"></span>
+                </div>
+                <div class="Email">
+                    <label>Email</label>
+                    <input type="email" name="mail" id="email" placeholder="Email">
+                    <span class="availability-message error" id="errorEmail"></span>
+                </div>
+                <div class="MatKhau">
+                    <label>Mật khẩu</label>
+                    <div class="position-relative">
+                        <input type="password" name="pass" id="pass" placeholder="Mật khẩu">
+                        <i class="far fa-eye position-absolute" id="eye-icon"></i>
+                    </div>
+                        <span class="availability-message error" id="errorMatKhau"></span>
+                    </div>
+                    <div class="Hoten">
+                        <label>Họ tên</label>
+                        <input type="text" name="hoten" id="hoten" placeholder="Họ tên">
+                        <span class="availability-message error" id="errorHoten"></span>
+                    </div>
+                    <div class="NgaySinh">
+                        <label>Ngày sinh</label>
+                        <input type="date" name="date" id="day" placeholder="Ngày sinh">
+                        <span class="availability-message error" id="errorNgaySinh"></span>
+                    </div>
+                    <div class="Anhdaidien">
+                        <label>Ảnh đại diện</label>
+                        <input type="file" name="image" id="fileanh" onchange="previewImage(event)">
+                        <br><br>
+                        <div class="imgcontainer">
+                            <img id="preview" src="#" alt="Preview ảnh" style="display: none; width: 200px; border: 1px solid #ddd;" />
+                        </div>
+                    </div>
+                    <div class="DieuKien">
+                        <input type="checkbox" name="dk" id="DieuKien">Tôi đồng ý với <a style="color: black;" href="@Url.Action("ChinhSachBaoMat", "Login")">Chính sách bảo mật</a> và điều khoản của trang web
+                        <span class="availability-message error" id="errorDieuKien"></span>
+                    </div>
+                    <input type="submit" name="name" value="Đăng ký" class="btndangky" id="btn-DangKi" />
+                </div>
+        }
+
+
+        <div class="comeback">
+            <a href="/Login/Index" class="btn_comeback">Quay lại</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <a href="Login.html" class="link">LEARN IT-SPECIFIC ENGLISH </a> © Developed by <a class="lienhe" href="https://www.facebook.com/letien212" target="_blank"> @@_LeTien_</a> and
+        <span>@@_TrinhToan_</span>
+    </footer>
+
+</body>
+</html>

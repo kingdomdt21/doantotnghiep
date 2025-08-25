@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Doantotnghiep.Models.TuVungIT>
+@{
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    var list = Model.ToList();
+    ViewBag.Title = list[0].LoaiTuVung1.TenLoai;
+    int sl = ViewBag.sl;
+    int tg = sl * 18;
+}
+<script src="~/js/NhapDapAn.js" defer></script>
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Từ Vựng IT", "Index", "TuVungIT")
+    /@list[0].LoaiTuVung1.TenLoai
+</div>
+<div id="quizContainer">
+    <!-- Thanh thời gian -->
+    <div id="thoigian" data-time="@tg">
+        <div class="timer" id="timer" style="width: 100%; background-color: #f3f3f3; border: 1px solid #ccc; height: 20px; position: relative;">
+            <div class="timer-fill" id="timerFill" style="background-color: #4caf50; height: 100%; width: 0%; transition: width 1s linear"></div>
+        </div>
+        <div id="timeRemaining" style="text-align: center;">@(tg/60):00</div>
+    </div>
+    @for (int i = 0; i < sl; i++)
+    {
+        <div class="TenTuVung" style="display: none;">@list[i].TuVung</div>
+        var correctAnswer = list[i].Nghia;
+
+<div class="list-hoc cauHoiItem" data-index="@i" data-correct="@correctAnswer" data-id="@list[i].ID" style="display: @(i == 0 ? "block" : "none")">
+    <span class="NghiaTuVung" style="display: none;">@list[i].Nghia</span>
+    <h1>@list[i].LoaiTuVung1.TenLoai</h1>
+    <hr />
+    <div class="CauHoi">
+        <i class="fa fa-book"></i>
+        <h2>Câu hỏi: "@list[i].TuVung" nghĩa là gì?</h2>
+        <div id="expEffectContainer-@i"></div>
+    </div>
+
+    <!-- Ô nhập câu trả lời -->
+    <div class="NhapDapAn">
+        <input type="text" id="NhapDapAn-@i" placeholder="Hãy nhập câu trả lời của bạn">
+    </div>
+
+    <div class="KetQua" id="ketQuaDapAn-@i"></div>
+
+    <div class="Test">
+        <div class="button" onclick="kiemTraDapAn('@correctAnswer', @i)">Kiểm tra</div>
+        <button class="Next" id="btnTiep-@i" onclick="hienCauTiepTheo(@i)" disabled>Tiếp</button>
+    </div>
+
+    <div class="example-box" id="ViDuBox-@i" style="display: none;">
+        <div class="example-label">
+            <span>Ví dụ:</span>
+            <div class="example-line"></div>
+        </div>
+        <div class="example-content" style="margin-top: 10px;">
+            <p><strong>📘 Tiếng Anh:</strong> @list[i].ViDu</p>
+            <p><strong>📙 Dịch nghĩa:</strong> @list[i].NghiaVD</p>
+        </div>
+    </div>
+    <div class="Note" id="Ghichu-@list[i].ID">
+        <input type="text" id="ghiChuInput-@list[i].ID" placeholder="Nhập nội dung ghi chú:">
+        <button type="button" id="ghiChuBtn-@list[i].ID" data-controller="TuVungIT" data-id="@list[i].ID">Ghi chú</button>
+    </div>
+</div>
+    }
+    <div id="danhSachDaHocBox" style="margin-top: 20px;"></div>
+    <button id="btnLuuTuDaHoc" onclick="guiTuDaHocLenServer(this)" data-controller="TuVungIT" style="display: none;">✅ Lưu từ đã học</button>
+</div>

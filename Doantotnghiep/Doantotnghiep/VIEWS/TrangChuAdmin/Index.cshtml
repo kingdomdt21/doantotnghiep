@@ -1,0 +1,95 @@
+﻿@model List<Doantotnghiep.Models.UserViewTime>
+
+@{
+    var labels = Model != null && Model.Any()
+        ? string.Join(",", Model.Select(m => $"'{m.month}'"))
+        : "";
+    var data = Model != null && Model.Any()
+        ? string.Join(",", Model.Select(m => m.count))
+        : "";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/trangchuadmin.css" rel="stylesheet" />
+<h2>Trực quan</h2>
+
+<div class="dashboard">
+    <div class="section">
+        <div class="icon"><i class="fas fa-font "></i></div>
+        <div class="value">@ViewBag.TuVung</div>
+        <div class="label">@Html.ActionLink("Từ vựng", "Index", "QLTuVungIT")</div>
+    </div>
+    <div class="section">
+        <div class="icon"><i class="fas fa-paragraph"></i></div>
+        <div class="value">@ViewBag.CumTu</div>
+        <div class="label">@Html.ActionLink("Cụm từ", "Index", "QLCumTuIT")</div>
+    </div>
+    <div class="section">
+        <div class="icon"><i class="fas fa-quote-right"></i></div>
+        <div class="value">@ViewBag.Cau</div>
+        <div class="label">@Html.ActionLink("Câu", "Index", "QLCauIT")</div>
+    </div>
+</div>
+
+<div class="bieudo">
+    <h3>@Html.ActionLink("Biểu đồ số người đăng ký","Index","QLNguoiDung")</h3>
+
+    <form method="get" id="filterForm">
+        <input type="hidden" name="range" id="rangeInput" value="@Request["range"]" />
+        <div class="time-filter">
+            <button type="button" onclick="setRange('7D')">7D</button>
+            <button type="button" onclick="setRange('1M')">1M</button>
+            <button type="button" onclick="setRange('6M')">6M</button>
+            <button type="button" onclick="setRange('12M')">12M</button>
+            <button type="button" onclick="setRange('3Y')">3Y</button>
+            <button type="button" onclick="setRange('5Y')">5Y</button>
+        </div>
+    </form>
+
+    @if (Model != null && Model.Any())
+    {
+        <canvas id="userChart" width="800" height="250"></canvas>
+    }
+    else
+    {
+        <p>Không có dữ liệu trong khoảng thời gian này.</p>
+    }
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function setRange(val) {
+            document.getElementById("rangeInput").value = val;
+            document.getElementById("filterForm").submit();
+        }
+
+        const ctx = document.getElementById('userChart')?.getContext('2d');
+        if (ctx) {
+            const userChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [@Html.Raw(labels)],
+                    datasets: [{
+                        label: 'Người đăng ký',
+                        data: [@Html.Raw(data)],
+                        fill: true,
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Số người' }
+                        },
+                        x: {
+                            title: { display: true, text: 'Thời gian' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</div>

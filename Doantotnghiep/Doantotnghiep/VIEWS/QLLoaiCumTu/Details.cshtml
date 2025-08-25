@@ -1,0 +1,49 @@
+﻿@model Doantotnghiep.Models.LoaiCumTu
+
+@{
+    ViewBag.Title = "Details";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết</title>
+    <link rel="stylesheet" href="~/css/details.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Chi tiết</h2>
+        <div>
+            <h4>Loại cụm từ</h4>
+            <hr />
+            <dl class="dl-horizontal">
+                <dt>
+                    @Html.Label("Tên loại", new { style = "font-weight: bold;" })
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.TenLoai)
+                </dd>
+
+            </dl>
+            <dl class="dl-horizontal">
+                <dt>
+                    @Html.Label("Mô tả", new { style = "font-weight: bold;" })
+                </dt>
+
+                <dd>
+                    @Html.DisplayFor(model => model.MoTa)
+                </dd>
+
+            </dl>
+        </div>
+        <div class="btn-container">
+            @Html.ActionLink("Sửa", "Edit", null, new { @class = "btn btn-primary" })
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+
+    </div>
+</body>
+</html>

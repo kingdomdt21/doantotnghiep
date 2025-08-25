@@ -1,0 +1,67 @@
+﻿@model IEnumerable<Doantotnghiep.Models.LoaiCau>
+@{
+    ViewBag.Title = "Câu IT";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+<!--Level, kinh nghiệm  -->
+<div class="level-kinhnghiem">
+    <div class="level">
+        <i class="fa fa-user"> </i>
+        <h2>Level: <span id="level-count">@ViewBag.level</span></h2>
+    </div>
+    <div class="kinhnghiem">
+        <i class="fa fa-star"></i>
+        <h2>Kinh nghiệm: <span id="experience-count">@ViewBag.exp</span></h2>
+    </div>
+</div>
+
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Câu IT", "Index", "CauIT")
+</div>
+
+@using (Html.BeginForm("batdauhoc", "CauIT", FormMethod.Post))
+{
+    <div class="hoctu">
+        <h1>Học Câu IT</h1>
+        <hr>
+        <p>Chúng tôi đã tổng hợp những từ vựng IT thường gặp trong lĩnh vực lập trình, dựa trên các ngôn ngữ phổ biến như C#, Java, Python,... Phương pháp học tập sẽ được điều chỉnh theo khả năng tiếp thu của bạn qua từng bài học. Một số từ sẽ xuất hiện lần đầu trong danh sách từ mới, trong khi một số từ khác sẽ được nhắc lại nhiều lần để giúp bạn ghi nhớ tốt hơn. Việc lặp lại thông minh giúp bạn làm quen và sử dụng từ vựng IT một cách hiệu quả hơn.</p>
+        <div class="luaChon">
+            <div class="soluongTu">
+                <label for="soluong">Số lượng Từ 1 lần học: </label>
+                <select name="soluong" id="soluong">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                </select>
+            </div>
+            <div class="hinhThucTraLoi">
+                <label for="hinhThuc">Hình thức trả lời: </label>
+                <select name="hinhThuc" id="hinhThuc">
+                    <option value="1">Chọn 4 đáp án tiếng anh</option>
+                    <option value="2">Chọn 4 đáp án tiếng việt</option>
+                </select>
+            </div>
+        </div>
+
+
+    </div>
+    <!--Bắt đầu học -->
+    <div class="BaiHoc">
+        @foreach (var item in Model)
+        {
+            <div>
+                <div class="header">
+                    <a>@item.TenLoai</a>
+                </div>
+                <hr>
+                <div class="NoiDung">
+
+                    <p>- @item.MoTa</p>
+                </div>
+                <button type="submit" name="idbai" value="@item.ID">Bắt đầu học</button>
+            </div>
+        }
+    </div>
+}

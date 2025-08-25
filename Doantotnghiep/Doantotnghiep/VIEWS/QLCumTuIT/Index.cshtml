@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Doantotnghiep.Models.CumTuIT>
+
+@{
+    ViewBag.active6 = "active";
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+        <h1 >Quản lý cụm từ IT</h1>
+        <p>
+            @Html.ActionLink("Tạo mới", "Create", null, new { @class = "btn btn-primary" })
+        </p>
+        <table id="adminTable" class="display table table-bordered" style="margin-top:100px !important;">
+            <thead>
+                <tr>
+                    <th>
+                        Tên Loại
+                    </th>
+                    <th>
+                        Cụm từ
+                    </th>
+                    <th>
+                        Nghĩa
+                    </th>
+                    <th>
+                        Ví dụ
+                    </th>
+                    <th>
+                        Nghĩa ví dụ
+                    </th>
+                    <th>Chức Năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LoaiCumTu1.TenLoai)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.CumTu)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Nghia)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ViDu)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NghiaVD)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Sửa", "Edit", new { id = item.ID }, new { @class = "btn btn-primary btn-sm" })
+                            @Html.ActionLink("Chi tiết", "Details", new { id = item.ID }, new { @class = "btn btn-info btn-sm" })
+                            @Html.ActionLink("Xoá", "Delete", new { id = item.ID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+

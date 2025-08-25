@@ -1,0 +1,43 @@
+﻿@model Doantotnghiep.Models.LoaiCau
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete LoaiCau</title>
+    <link href="~/css/delete.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="container">
+        <h2>Xoá</h2>
+        <h3>Bạn chắc chắn muốn xoá?</h3>
+        <h4>Loại câu</h4>
+        <hr />
+
+        <dl>
+            <dt>@Html.DisplayName("Tên loại")</dt>
+            <dd>@Html.DisplayFor(model => model.TenLoai)</dd>
+        </dl>
+        <dl>
+            <dt>@Html.DisplayName("Tên loại")</dt>
+            <dd>@Html.DisplayFor(model => model.MoTa)</dd>
+        </dl>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="btn-container">
+                <input type="submit" value="Xoá" class="btn btn-delete" />
+                <a href="@Url.Action("Index")" class="btn btn-back">Quay lại danh sách</a>
+            </div>
+        }
+    </div>
+
+</body>
+</html>

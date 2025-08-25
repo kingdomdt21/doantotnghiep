@@ -1,0 +1,128 @@
+.DangKi{
+    margin-top: 100px;
+    width: 30%;
+    max-width: 800px;
+    background: rgb(240, 240, 240);
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+}
+.DangKi h2{
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    margin-top: -10px;
+
+}
+.DangKi .TenDangNhap, .MatKhau, .Email, .NgaySinh, .Hoten, .Anhdaidien{
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+.DangKi label {
+    display: block;
+    margin-bottom: 5px;
+
+}
+.DangKi .Email{
+    margin-bottom: 10px;
+}
+.DangKi .NgaySinh{
+    margin-top: 10px;
+}
+.DangKi input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    margin-top: 5px;
+}
+
+
+.DangKi .DieuKien {
+    display: block;
+    align-items: center; 
+    gap: 2px; 
+    font-size: 14px; 
+    margin-top: 10px;
+}
+.DangKi .DieuKien input {
+    margin-left: 2px;
+    width: 16px;
+    height: 16px;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.btndangky{
+    display: block;
+    margin: 0 auto;
+    width: 30%;
+    padding: 10px 20px;
+    background: #59c05d;
+    color: white;
+    border: none;
+    font-size: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+    .btndangky:hover {
+        background: #3ec343;
+    }
+
+.DangKi p {
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+/* Mật khẩu mới */
+.DangKi #pass{
+    margin-bottom: 10px;
+}
+.DangKi #btn-CapNhat{
+    width: auto;
+}
+.DangKi .DangNhapODay{
+    text-align: center;
+    margin-top: 10px;
+    font-size: 18px;
+}
+.DangKi a {
+    text-decoration: none;
+}
+.MatKhau #errorNewPass
+{
+    margin-top: -5px;
+    margin-bottom: 10px;
+}
+.availability-message {
+    font-size: 12px;
+    margin-top: 5px;
+    display: block;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+    /* Khi có sẵn */
+    .availability-message.success {
+        color: green;
+    }
+
+    /* Khi bị trùng */
+    .availability-message.error {
+        color: red;
+    }
+.imgcontainer
+{
+    display: flex;
+    justify-content: center;
+}
+    .imgcontainer img {
+        border-radius: 50%;
+        width: 100px; /* tuỳ chỉnh kích thước */
+        height: 200px;
+        object-fit: cover; /* để không bị méo hình */
+    }

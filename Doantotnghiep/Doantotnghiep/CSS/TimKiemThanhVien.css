@@ -1,0 +1,109 @@
+/* ô tìm kiếm */
+.search{
+    display: flex;
+    justify-content: flex-end;
+}
+    .search input {
+        width: 300px;
+        outline: none;
+        padding: 10px;
+        border: 1px solid #9c9b9b;
+        font-size: 15px;
+    }
+.search button{
+    border: 1px solid #9c9b9b;
+    padding: 10px;
+    width: auto;
+    border-radius: 0;
+    background: #ffffff;
+    color: rgb(23, 23, 23);
+    cursor: pointer;
+}
+
+/* danh sách thành viên */
+  
+  .table-thanhvien {
+    width: 100%;
+    border: 2px solid gray;
+    border-collapse: collapse; /* gộp viền */
+    font-family: Arial, sans-serif;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* ẩn đi nội dung bị tràn */
+    border: none;
+    margin-top: 20px;
+  }
+
+  .table-thanhvien td {
+    border: 1px solid gray;
+    padding: 5px 5px;
+    text-align: center;
+    border-bottom: 1px solid gray;
+    font-size: 17px;
+
+  }
+  
+  .table-thanhvien th {
+    padding: 10px 5px;
+    background-color: #f6eeee;
+    border: 1px solid gray;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .table-thanhvien tr:hover {
+    transition: 0.2s;
+  }
+  
+  /* Avatar */
+  .table-thanhvien img {
+    width: 50px;    
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  
+  .table-thanhvien img:hover {
+    cursor: pointer;
+  }
+  
+  /* Link tên */
+  .table-thanhvien a {
+    text-decoration: none;
+    color: #000000;
+    font-weight: 500;
+   
+  }
+  
+  .table-thanhvien a:hover {
+    text-decoration: none;
+    color: #122762;
+  }
+  .ThongTinThanhVien{
+     display: flex;
+
+  }
+
+.ThongTinThanhVien  img {
+    width: 300px;    
+    height: 300px;
+    object-fit: cover; /* giúp ảnh k bị méo */
+    border-radius: 50%;
+    transition: transform 0.2s;
+    
+  }
+.ThanhVien{
+    margin-left: 80px;
+    width: 50%;
+    padding: 10px;
+    border-radius: 5px;
+   
+}
+.ThanhVien h1{
+    text-align: center;
+}
+.ThanhVien p{
+    margin-top: 20px;
+    font-size: 22px;
+}
+  

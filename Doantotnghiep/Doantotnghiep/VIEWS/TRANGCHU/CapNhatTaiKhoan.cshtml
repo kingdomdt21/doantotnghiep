@@ -1,0 +1,56 @@
+﻿@model Doantotnghiep.Models.NguoiDung
+@{
+    ViewBag.Title = "Cập nhật thông tin tài khoản";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+<script src="~/js/ThayDoiAvatar.js" defer></script>
+<link href="~/css/capnhattaikhoan.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<div class="hoctu">
+    <h1>Cập nhật thông tin tài khoản</h1>
+    <hr>
+    @using (Html.BeginForm("CapNhatTaiKhoan", "Trangchu", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <input type="hidden" name="id" id="user-id" value="@Model.ID" />
+
+        <div class="CapNhat">
+            <div class="image-upload">
+                <img id="profile-img" src="~/img/@Model.AvatarURL" />
+                <button class="change-img-btn" type="button" onclick="document.getElementById('file-input').click();">Thay đổi ảnh</button>
+                <input id="file-input" type="file" name="avatar" onchange="previewImage(event)" accept="image/*" style="display: none;" />
+            </div>
+
+            <div class="ThongTinUser">
+                <table>
+                    <tr>
+                        <td><label>Tên đăng nhập</label></td>
+                        <td>
+                            <input id="user" type="text" name="tendn" placeholder="Tên đăng nhập" value="@Model.TenDangNhap">
+                            <span class="availability-message error" id="errorTenDangNhap"></span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label>Email</label></td>
+                        <td>
+                            <input type="text" id="email" name="email" placeholder="Email" value="@Model.Email">
+                            <span class="availability-message error" id="errorEmail"></span>
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td><label>Họ tên</label></td>
+                        <td><input type="text" name="hoten" placeholder="Họ tên" value="@Model.HoTen"></td>
+                    </tr>
+                    <tr>
+                        <td><label>Ngày sinh</label></td>
+                        <td><input type="date" name="ngaysinh" value="@(Model.NgaySinh?.ToString("yyyy-MM-dd") ?? "")"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="Save">
+            <button type="submit">Lưu thay đổi</button>
+        </div>
+    }
+</div>

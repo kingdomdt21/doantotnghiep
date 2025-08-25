@@ -1,0 +1,98 @@
+
+
+/* Căn chỉnh lại layout */
+body {
+    background: linear-gradient(to right, #4383cd, #99c8fd);
+    font-family: 'Fredoka', sans-serif;
+}
+
+.logo_container{
+    text-align: center; /* ra giữa  */
+}
+
+.logo_container img {
+    width: 300px;
+    margin-bottom: -50px;
+    margin-top: -30px;
+}
+
+/* Định dạng bảng chính sách */
+.table {
+    width: 80%;
+    max-width: 800px;
+    background: white;
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Tiêu đề */
+.table h1 {
+    font-size: 28px;
+    text-align: center;
+    color: #000000;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* Các tiêu đề nhỏ */
+.table h2 {
+    font-size: 22px;
+    color: #000000;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+/* Định dạng đoạn văn */
+.table p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Link  */
+.table a {
+    color: #000000;
+    font-weight: bold;
+    text-decoration: none; /* Bỏ gạch chân */
+}
+
+.table a:hover {
+    text-decoration: underline; 
+}
+
+
+/* Button */
+.comeback {
+    text-align: center;
+    margin-top: 10px;
+}
+.btn_comeback {
+    display: inline-block; /* Quan trọng để thẻ a trông giống nút */
+    background-color: #004089;
+    color: rgb(251, 247, 247);
+    padding: 10px 20px; /* Khoảng cách bên trong */
+    font-size: 20px;
+    border-radius: 10px;
+    width: 150px;
+    text-align: center; /* Căn giữa chữ */
+    text-decoration: none; /* Bỏ gạch chân mặc định */
+    transition: background-color 0.3s, text-decoration 0.3s;
+}
+
+    .btn_comeback:hover {
+        background-color: #0d19ba;
+        text-decoration: none;
+    }
+
+/* Footer */
+.footer {
+    text-align: center;
+    font-size: 14px;
+    color: #999;
+    padding: 20px;
+    background: #f1f1f1;
+    margin-top: 30px;
+}

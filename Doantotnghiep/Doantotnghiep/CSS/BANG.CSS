@@ -1,0 +1,26 @@
+﻿.vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin-top: 20px;
+}
+
+    .vocab-table th,
+    .vocab-table td {
+        border: 1px solid #ddd;
+        padding: 12px 15px;
+        text-align: left;
+    }
+
+    .vocab-table thead {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .vocab-table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .vocab-table tbody tr:hover {
+        background-color: #f1f1f1;
+    }

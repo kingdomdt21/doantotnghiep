@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link rel="icon" href="~/img/te-Photoroom2.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <!-- Thư viện chữ -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+    <!-- Link đến file CSS -->
+    <link rel="stylesheet" href="~/css/styles.css">
+    <link rel="stylesheet" href="~/css/TrangChu.css">
+    <link rel="stylesheet" href="~/css/HocTuIT.css">
+    <link rel="stylesheet" href="~/css/BatDauHoc.css">
+    <script src="~/js/Menu_icon.js" defer></script>
+    <script src="~/js/ChatBox.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="menu-left">
+
+            <!-- Hiển thị thông tin user, avatar, tên-->
+            <div class="user-left">
+                <img src="~/img/@ViewBag.avt" class="avatar1" alt="User Avatar">
+                <p class="welcome-text">Welcome <strong>@ViewBag.khach</strong></p>
+            </div>
+
+            <!-- Danh sách menu  -->
+            <ul class="nav-menu">
+                <li><a href="@Url.Action("Index","Trangchu")"><i class="fa fa-home"></i> <span>Trang chủ</span></a></li>
+
+                <li class="dropdown">
+                    <a href="#" onclick="contentleft(event)">
+                        <i class="fa fa-book"></i> <span>Học tập</span> <span class="arrow"></span>
+                    </a>
+                    <ul class="sub-menu hidden inside-list">
+                        <li>@Html.ActionLink("Từ vựng IT", "Index", "TuVungIT")</li>
+                        <li>@Html.ActionLink("Cụm từ IT", "Index", "CumTuIT")</li>
+                        <li>@Html.ActionLink("Câu IT", "Index", "CauIT")</li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" onclick="contentleft(event)">
+                        <i class="fa fa-sticky-note"></i> <span>Ghi chú</span> <span class="arrow"></span>
+                    </a>
+                    <ul class="sub-menu hidden inside-list">
+                        <li>@Html.ActionLink("Từ vựng IT", "TuVungIT", "GhiChu")</li>
+                        <li>@Html.ActionLink("Cụm từ IT", "CumTuIT", "GhiChu")</li>
+                        <li>@Html.ActionLink("Câu IT", "CauIT", "GhiChu")</li>
+                    </ul>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#" onclick="contentleft(event)">
+                        <i class="fa fa-graduation-cap"></i> <span>Đã học</span> <span class="arrow"></span>
+                    </a>
+                    <ul class="sub-menu hidden inside-list">
+                        <li>@Html.ActionLink("Từ vựng IT", "TuVungIT", "DaHoc")</li>
+                        <li>@Html.ActionLink("Cụm từ IT", "CumTuIT", "DaHoc")</li>
+                        <li>@Html.ActionLink("Câu IT", "CauIT", "DaHoc")</li>
+                    </ul>
+                </li>
+                <li><a href="@Url.Action("Index","BangXepHang")"><i class="fa fa-users"></i> <span >Bảng xếp hạng</span></a></li>
+            </ul>
+
+        </nav>
+        <!-- Nội dung chính -->
+        <div class="content-right">
+
+            <div class="content-header">
+                <button class="toggle-menu" onclick="toggleMenuLeft()">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <h1>LEARN IT-SPECIFIC ENGLISH</h1>
+
+                <!-- Thông tin user góc trên bên phải -->
+                <div class="user-right">
+                    <img class="avatar" src="~/img/@ViewBag.avt" alt="User Avatar" onclick="clickIconRight()">
+                    <ul class="dropdown-menu hidden" id="userDropdown">
+                        @if (ViewBag.khach == "Khách")
+                        {
+                            <li>@Html.ActionLink("Đăng nhập", "Index", "Login")</li>
+                        }
+                        <li><a href="https://forms.gle/UbEFmE6wNaVoFbd56" target="_blank">Liên hệ</a></li>
+                        @if (ViewBag.khach != "Khách")
+                        {
+                            <li>@Html.ActionLink("Cập nhật thông tin", "CapNhatTaiKhoan", "Trangchu")</li>
+                            <li>@Html.ActionLink("Đổi mật khẩu", "DoiMatKhau", "MatKhau")</li>
+                            <li>@Html.ActionLink("Đăng xuất", "Dangxuat", "Login")</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            <div class="content-body">
+                @RenderBody()
+            </div>
+            <footer class="footer">
+                <a href="@Url.Action("Index","Login")" class="link">LEARN IT-SPECIFIC ENGLISH </a> © Developed by <a class="lienhe" href="https://www.facebook.com/letien212" target="_blank"> @@_LeTien_</a> and
+                <a class="lienhe" href="https://www.facebook.com/toanthang2908" target="_blank"> @@_DinhToan_</a>
+            </footer>
+        </div>
+        
+        
+    </div>
+</body>
+</html>

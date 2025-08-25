@@ -1,0 +1,59 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+}
+<div class="image">
+    <div class="banner-button">
+        <button onclick="scrollToExplore()" href="">Khám phá ngay </button>
+    </div>
+</div>
+
+<hr>
+
+<div class="KhamPha" id="exploreSection">
+    <div class="ChonHocTuVung" onclick="window.location.href='@Url.Action("Index","TuVungIT")'">
+        <h1>Từ vựng IT</h1>
+        <p>Khám phá các từ vựng thông dụng trong lĩnh vực IT.</p>
+        <i class="fas fa-arrow-right arrow-icon"></i>
+    </div>
+
+    <div class="ChonHocCumTu" onclick="window.location.href='@Url.Action("Index","CumTuIT")'">
+        <h1>Cụm từ IT</h1>
+        <p>Học các cụm từ IT quan trọng và thường gặp trong công việc.</p>
+        <i class="fas fa-arrow-right arrow-icon"></i>
+    </div>
+
+    <div class="ChonHocCau" onclick="window.location.href='@Url.Action("Index","CauIT")'">
+        <h1>Câu IT</h1>
+        <p>Luyện tập câu giao tiếp trong môi trường IT để nâng cao kỹ năng.</p>
+        <i class="fas fa-arrow-right arrow-icon"></i>
+    </div>
+
+
+</div>
+<div class="DeMuc">
+    <h2 class="underline">Tại sao nên chọn LEARN IT-SPECIFIC ENGLISH?</h2>
+</div>
+
+
+<div class="Noidung">
+    <div class="card">
+        <img class="icon" src="~/img/icon1.png" alt="icon1">
+        <h5>LEARN IT-SPECIFIC ENGLISH có giao diện trực quan, giúp bạn dễ dàng truy cập và học tập chỉ trong vài cú nhấp chuột. Bạn sẽ không bị xao nhãng bởi những yếu tố không cần thiết, tập trung tối đa vào việc học.</h5>
+    </div>
+    <div class="card">
+        <img class="icon" src="~/img/icon2.png" alt="icon2">
+        <h5>Ứng dụng phương pháp lặp lại ngắt quãng (Spaced Repetition) – giúp bạn ghi nhớ từ vựng và cụm từ IT một cách bền vững. Những thuật ngữ quan trọng sẽ được hệ thống nhắc lại đúng thời điểm, đảm bảo bạn không quên sau một thời gian dài.</h5>
+
+    </div>
+    <div class="card">
+        <img class="icon" src="~/img/icon3.png" alt="icon3">
+        <h5>Với LEARN IT-SPECIFIC ENGLISH, bạn không chỉ tiếp thu kiến thức mà còn được luyện tập thực hành ngay lập tức. Nhờ vào cách thiết kế bài học linh hoạt, bạn có thể học ở bất kỳ đâu, bất kỳ lúc nào, giúp rút ngắn thời gian so với cách học truyền thống.</h5>
+
+    </div>
+    <div class="card">
+        <img class="icon" src="~/img/icon4.png" alt="icon4">
+        <h5>Thay vì học những từ vựng chung chung, bạn sẽ được tiếp cận ngay với từ vựng, cụm từ, câu thoại chuyên ngành IT, những thứ mà dân lập trình, kỹ sư phần mềm sử dụng hàng ngày. Điều này giúp bạn áp dụng ngay lập tức vào công việc và giao tiếp chuyên môn.</h5>
+
+    </div>
+</div>

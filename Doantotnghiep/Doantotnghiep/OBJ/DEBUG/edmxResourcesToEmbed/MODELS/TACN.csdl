@@ -1,0 +1,442 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="TACNModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Admin">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="tenTaiKhoan" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="matKhau" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+  </EntityType>
+  <EntityType Name="CauIT">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LoaiCau" Type="Int32" />
+    <Property Name="Cau" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Nghia" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="LoaiCau1" Relationship="Self.FK_CauIT_LoaiCau" FromRole="CauIT" ToRole="LoaiCau" />
+    <NavigationProperty Name="LichSuHocCaus" Relationship="Self.FK_LichSuHocCau_CauID" FromRole="CauIT" ToRole="LichSuHocCau" />
+    <NavigationProperty Name="GhiChuCaus" Relationship="TACNModel.FK_GhiChuCau_CauIT" FromRole="CauIT" ToRole="GhiChuCau" />
+  </EntityType>
+  <EntityType Name="CumTuIT">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LoaiCumTu" Type="Int32" />
+    <Property Name="CumTu" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Nghia" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ViDu" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="NghiaVD" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="LoaiCumTu1" Relationship="Self.FK_CumTuIT_LoaiCumTu" FromRole="CumTuIT" ToRole="LoaiCumTu" />
+    <NavigationProperty Name="LichSuHocCumTus" Relationship="Self.FK_LichSuHocCumTu_CumTuID" FromRole="CumTuIT" ToRole="LichSuHocCumTu" />
+    <NavigationProperty Name="GhiChuCumTus" Relationship="TACNModel.FK_GhiChuCumTu_CumTuIT" FromRole="CumTuIT" ToRole="GhiChuCumTu" />
+  </EntityType>
+  <EntityType Name="LichSuHocCau">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NguoiDungID" Type="Int32" />
+    <Property Name="CauID" Type="Int32" />
+    <Property Name="ThoiGianHoc" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="CauIT" Relationship="Self.FK_LichSuHocCau_CauID" FromRole="LichSuHocCau" ToRole="CauIT" />
+    <NavigationProperty Name="NguoiDung" Relationship="Self.FK_LichSuHocCau_NguoiDungID" FromRole="LichSuHocCau" ToRole="NguoiDung" />
+  </EntityType>
+  <EntityType Name="LichSuHocCumTu">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NguoiDungID" Type="Int32" />
+    <Property Name="CumTuID" Type="Int32" />
+    <Property Name="ThoiGianHoc" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="CumTuIT" Relationship="Self.FK_LichSuHocCumTu_CumTuID" FromRole="LichSuHocCumTu" ToRole="CumTuIT" />
+    <NavigationProperty Name="NguoiDung" Relationship="Self.FK_LichSuHocCumTu_NguoiDungID" FromRole="LichSuHocCumTu" ToRole="NguoiDung" />
+  </EntityType>
+  <EntityType Name="LichSuHocTuVung">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NguoiDungID" Type="Int32" />
+    <Property Name="TuVungID" Type="Int32" />
+    <Property Name="ThoiGianHoc" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="NguoiDung" Relationship="Self.FK_LichSuHocTuVung_NguoiDungID" FromRole="LichSuHocTuVung" ToRole="NguoiDung" />
+    <NavigationProperty Name="TuVungIT" Relationship="Self.FK_LichSuHocTuVung_TuVungID" FromRole="LichSuHocTuVung" ToRole="TuVungIT" />
+  </EntityType>
+  <EntityType Name="LoaiCau">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TenLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CauITs" Relationship="Self.FK_CauIT_LoaiCau" FromRole="LoaiCau" ToRole="CauIT" />
+  </EntityType>
+  <EntityType Name="LoaiCumTu">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TenLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CumTuITs" Relationship="Self.FK_CumTuIT_LoaiCumTu" FromRole="LoaiCumTu" ToRole="CumTuIT" />
+  </EntityType>
+  <EntityType Name="LoaiTuVung">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TenLoai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="TuVungITs" Relationship="Self.FK_TuVungIT_LoaiTuVung" FromRole="LoaiTuVung" ToRole="TuVungIT" />
+  </EntityType>
+  <EntityType Name="NguoiDung">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TenDangNhap" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="MatKhau" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="NgaySinh" Type="DateTime" Precision="0" />
+    <Property Name="AvatarURL" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="CapDo" Type="Int32" />
+    <Property Name="DiemKinhNghiem" Type="Int32" />
+    <Property Name="NgayDangKy" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="LichSuHocCaus" Relationship="Self.FK_LichSuHocCau_NguoiDungID" FromRole="NguoiDung" ToRole="LichSuHocCau" />
+    <NavigationProperty Name="LichSuHocCumTus" Relationship="Self.FK_LichSuHocCumTu_NguoiDungID" FromRole="NguoiDung" ToRole="LichSuHocCumTu" />
+    <NavigationProperty Name="LichSuHocTuVungs" Relationship="Self.FK_LichSuHocTuVung_NguoiDungID" FromRole="NguoiDung" ToRole="LichSuHocTuVung" />
+    <NavigationProperty Name="GhiChuCaus" Relationship="TACNModel.FK_GhiChuCau_NguoiDungID" FromRole="NguoiDung" ToRole="GhiChuCau" />
+    <NavigationProperty Name="GhiChuCumTus" Relationship="TACNModel.FK_GhiChuCumTu_NguoiDung" FromRole="NguoiDung" ToRole="GhiChuCumTu" />
+    <NavigationProperty Name="GhiChuTuVungs" Relationship="TACNModel.FK_GhiChuTuVung_NguoiDung" FromRole="NguoiDung" ToRole="GhiChuTuVung" />
+  </EntityType>
+  <EntityType Name="TuVungIT">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LoaiTuVung" Type="Int32" />
+    <Property Name="TuVung" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="PhatAm" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="Nghia" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ViDu" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="NghiaVD" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="LichSuHocTuVungs" Relationship="Self.FK_LichSuHocTuVung_TuVungID" FromRole="TuVungIT" ToRole="LichSuHocTuVung" />
+    <NavigationProperty Name="LoaiTuVung1" Relationship="Self.FK_TuVungIT_LoaiTuVung" FromRole="TuVungIT" ToRole="LoaiTuVung" />
+    <NavigationProperty Name="GhiChuTuVungs" Relationship="TACNModel.FK_GhiChuTuVung_TungVungIT" FromRole="TuVungIT" ToRole="GhiChuTuVung" />
+  </EntityType>
+  <Association Name="FK_CauIT_LoaiCau">
+    <End Role="LoaiCau" Type="Self.LoaiCau" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CauIT" Type="Self.CauIT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiCau">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CauIT">
+        <PropertyRef Name="LoaiCau" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LichSuHocCau_CauID">
+    <End Role="CauIT" Type="Self.CauIT" Multiplicity="0..1" />
+    <End Role="LichSuHocCau" Type="Self.LichSuHocCau" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CauIT">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LichSuHocCau">
+        <PropertyRef Name="CauID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_CumTuIT_LoaiCumTu">
+    <End Role="LoaiCumTu" Type="Self.LoaiCumTu" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CumTuIT" Type="Self.CumTuIT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiCumTu">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CumTuIT">
+        <PropertyRef Name="LoaiCumTu" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LichSuHocCumTu_CumTuID">
+    <End Role="CumTuIT" Type="Self.CumTuIT" Multiplicity="0..1" />
+    <End Role="LichSuHocCumTu" Type="Self.LichSuHocCumTu" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CumTuIT">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LichSuHocCumTu">
+        <PropertyRef Name="CumTuID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LichSuHocCau_NguoiDungID">
+    <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="LichSuHocCau" Type="Self.LichSuHocCau" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NguoiDung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LichSuHocCau">
+        <PropertyRef Name="NguoiDungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LichSuHocCumTu_NguoiDungID">
+    <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="LichSuHocCumTu" Type="Self.LichSuHocCumTu" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NguoiDung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LichSuHocCumTu">
+        <PropertyRef Name="NguoiDungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LichSuHocTuVung_NguoiDungID">
+    <End Role="NguoiDung" Type="Self.NguoiDung" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="LichSuHocTuVung" Type="Self.LichSuHocTuVung" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NguoiDung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LichSuHocTuVung">
+        <PropertyRef Name="NguoiDungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LichSuHocTuVung_TuVungID">
+    <End Role="TuVungIT" Type="Self.TuVungIT" Multiplicity="0..1" />
+    <End Role="LichSuHocTuVung" Type="Self.LichSuHocTuVung" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TuVungIT">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="LichSuHocTuVung">
+        <PropertyRef Name="TuVungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_TuVungIT_LoaiTuVung">
+    <End Role="LoaiTuVung" Type="Self.LoaiTuVung" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="TuVungIT" Type="Self.TuVungIT" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiTuVung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="TuVungIT">
+        <PropertyRef Name="LoaiTuVung" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="TACNEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Admins" EntityType="Self.Admin" />
+    <EntitySet Name="CauITs" EntityType="Self.CauIT" />
+    <EntitySet Name="CumTuITs" EntityType="Self.CumTuIT" />
+    <EntitySet Name="LichSuHocCaus" EntityType="Self.LichSuHocCau" />
+    <EntitySet Name="LichSuHocCumTus" EntityType="Self.LichSuHocCumTu" />
+    <EntitySet Name="LichSuHocTuVungs" EntityType="Self.LichSuHocTuVung" />
+    <EntitySet Name="LoaiCaus" EntityType="Self.LoaiCau" />
+    <EntitySet Name="LoaiCumTus" EntityType="Self.LoaiCumTu" />
+    <EntitySet Name="LoaiTuVungs" EntityType="Self.LoaiTuVung" />
+    <EntitySet Name="NguoiDungs" EntityType="Self.NguoiDung" />
+    <EntitySet Name="TuVungITs" EntityType="Self.TuVungIT" />
+    <AssociationSet Name="FK_CauIT_LoaiCau" Association="Self.FK_CauIT_LoaiCau">
+      <End Role="LoaiCau" EntitySet="LoaiCaus" />
+      <End Role="CauIT" EntitySet="CauITs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LichSuHocCau_CauID" Association="Self.FK_LichSuHocCau_CauID">
+      <End Role="CauIT" EntitySet="CauITs" />
+      <End Role="LichSuHocCau" EntitySet="LichSuHocCaus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_CumTuIT_LoaiCumTu" Association="Self.FK_CumTuIT_LoaiCumTu">
+      <End Role="LoaiCumTu" EntitySet="LoaiCumTus" />
+      <End Role="CumTuIT" EntitySet="CumTuITs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LichSuHocCumTu_CumTuID" Association="Self.FK_LichSuHocCumTu_CumTuID">
+      <End Role="CumTuIT" EntitySet="CumTuITs" />
+      <End Role="LichSuHocCumTu" EntitySet="LichSuHocCumTus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LichSuHocCau_NguoiDungID" Association="Self.FK_LichSuHocCau_NguoiDungID">
+      <End Role="NguoiDung" EntitySet="NguoiDungs" />
+      <End Role="LichSuHocCau" EntitySet="LichSuHocCaus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LichSuHocCumTu_NguoiDungID" Association="Self.FK_LichSuHocCumTu_NguoiDungID">
+      <End Role="NguoiDung" EntitySet="NguoiDungs" />
+      <End Role="LichSuHocCumTu" EntitySet="LichSuHocCumTus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LichSuHocTuVung_NguoiDungID" Association="Self.FK_LichSuHocTuVung_NguoiDungID">
+      <End Role="NguoiDung" EntitySet="NguoiDungs" />
+      <End Role="LichSuHocTuVung" EntitySet="LichSuHocTuVungs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LichSuHocTuVung_TuVungID" Association="Self.FK_LichSuHocTuVung_TuVungID">
+      <End Role="TuVungIT" EntitySet="TuVungITs" />
+      <End Role="LichSuHocTuVung" EntitySet="LichSuHocTuVungs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_TuVungIT_LoaiTuVung" Association="Self.FK_TuVungIT_LoaiTuVung">
+      <End Role="LoaiTuVung" EntitySet="LoaiTuVungs" />
+      <End Role="TuVungIT" EntitySet="TuVungITs" />
+    </AssociationSet>
+    <EntitySet Name="GhiChuCaus" EntityType="TACNModel.GhiChuCau" />
+    <EntitySet Name="GhiChuCumTus" EntityType="TACNModel.GhiChuCumTu" />
+    <EntitySet Name="GhiChuTuVungs" EntityType="TACNModel.GhiChuTuVung" />
+    <AssociationSet Name="FK_GhiChuCau_CauIT" Association="TACNModel.FK_GhiChuCau_CauIT">
+      <End Role="CauIT" EntitySet="CauITs" />
+      <End Role="GhiChuCau" EntitySet="GhiChuCaus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GhiChuCumTu_CumTuIT" Association="TACNModel.FK_GhiChuCumTu_CumTuIT">
+      <End Role="CumTuIT" EntitySet="CumTuITs" />
+      <End Role="GhiChuCumTu" EntitySet="GhiChuCumTus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GhiChuCau_NguoiDungID" Association="TACNModel.FK_GhiChuCau_NguoiDungID">
+      <End Role="NguoiDung" EntitySet="NguoiDungs" />
+      <End Role="GhiChuCau" EntitySet="GhiChuCaus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GhiChuCumTu_NguoiDung" Association="TACNModel.FK_GhiChuCumTu_NguoiDung">
+      <End Role="NguoiDung" EntitySet="NguoiDungs" />
+      <End Role="GhiChuCumTu" EntitySet="GhiChuCumTus" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GhiChuTuVung_NguoiDung" Association="TACNModel.FK_GhiChuTuVung_NguoiDung">
+      <End Role="NguoiDung" EntitySet="NguoiDungs" />
+      <End Role="GhiChuTuVung" EntitySet="GhiChuTuVungs" />
+    </AssociationSet>
+    <AssociationSet Name="FK_GhiChuTuVung_TungVungIT" Association="TACNModel.FK_GhiChuTuVung_TungVungIT">
+      <End Role="TuVungIT" EntitySet="TuVungITs" />
+      <End Role="GhiChuTuVung" EntitySet="GhiChuTuVungs" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="GhiChuCau">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NguoiDungID" Type="Int32" />
+    <Property Name="CauID" Type="Int32" />
+    <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CauIT" Relationship="TACNModel.FK_GhiChuCau_CauIT" FromRole="GhiChuCau" ToRole="CauIT" />
+    <NavigationProperty Name="NguoiDung" Relationship="TACNModel.FK_GhiChuCau_NguoiDungID" FromRole="GhiChuCau" ToRole="NguoiDung" />
+  </EntityType>
+  <EntityType Name="GhiChuCumTu">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NguoiDungID" Type="Int32" />
+    <Property Name="CumTuID" Type="Int32" />
+    <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="CumTuIT" Relationship="TACNModel.FK_GhiChuCumTu_CumTuIT" FromRole="GhiChuCumTu" ToRole="CumTuIT" />
+    <NavigationProperty Name="NguoiDung" Relationship="TACNModel.FK_GhiChuCumTu_NguoiDung" FromRole="GhiChuCumTu" ToRole="NguoiDung" />
+  </EntityType>
+  <EntityType Name="GhiChuTuVung">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NguoiDungID" Type="Int32" />
+    <Property Name="TuVungID" Type="Int32" />
+    <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="NguoiDung" Relationship="TACNModel.FK_GhiChuTuVung_NguoiDung" FromRole="GhiChuTuVung" ToRole="NguoiDung" />
+    <NavigationProperty Name="TuVungIT" Relationship="TACNModel.FK_GhiChuTuVung_TungVungIT" FromRole="GhiChuTuVung" ToRole="TuVungIT" />
+  </EntityType>
+  <Association Name="FK_GhiChuCau_CauIT">
+    <End Type="TACNModel.CauIT" Role="CauIT" Multiplicity="0..1" />
+    <End Type="TACNModel.GhiChuCau" Role="GhiChuCau" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CauIT">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="GhiChuCau">
+        <PropertyRef Name="CauID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GhiChuCumTu_CumTuIT">
+    <End Type="TACNModel.CumTuIT" Role="CumTuIT" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="TACNModel.GhiChuCumTu" Role="GhiChuCumTu" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="CumTuIT">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="GhiChuCumTu">
+        <PropertyRef Name="CumTuID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GhiChuCau_NguoiDungID">
+    <End Type="TACNModel.NguoiDung" Role="NguoiDung" Multiplicity="0..1" />
+    <End Type="TACNModel.GhiChuCau" Role="GhiChuCau" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NguoiDung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="GhiChuCau">
+        <PropertyRef Name="NguoiDungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GhiChuCumTu_NguoiDung">
+    <End Type="TACNModel.NguoiDung" Role="NguoiDung" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="TACNModel.GhiChuCumTu" Role="GhiChuCumTu" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NguoiDung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="GhiChuCumTu">
+        <PropertyRef Name="NguoiDungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GhiChuTuVung_NguoiDung">
+    <End Type="TACNModel.NguoiDung" Role="NguoiDung" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="TACNModel.GhiChuTuVung" Role="GhiChuTuVung" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NguoiDung">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="GhiChuTuVung">
+        <PropertyRef Name="NguoiDungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_GhiChuTuVung_TungVungIT">
+    <End Type="TACNModel.TuVungIT" Role="TuVungIT" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="TACNModel.GhiChuTuVung" Role="GhiChuTuVung" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TuVungIT">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="GhiChuTuVung">
+        <PropertyRef Name="TuVungID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

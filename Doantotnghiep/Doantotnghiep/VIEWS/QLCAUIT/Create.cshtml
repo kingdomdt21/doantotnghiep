@@ -1,0 +1,56 @@
+﻿@model Doantotnghiep.Models.CauIT
+
+@{
+    ViewBag.Title = "Create";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Create</title>
+    <link rel="stylesheet" href="~/css/create.css" />
+</head>
+<body>
+    <div class="container">
+        <h2>Thêm câu IT mới</h2>
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <h4>Thông tin câu IT</h4>
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.LoaiCau, "Loại câu", htmlAttributes: new { @class = "control-label" })
+                    @Html.DropDownList("LoaiCau", null, htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.LoaiCau, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.Label("Câu", htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Cau, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Cau, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group">
+                    @Html.Label("Nghĩa", htmlAttributes: new { @class = "control-label" })
+                    @Html.EditorFor(model => model.Nghia, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.Nghia, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="btn-container">
+                    <input type="submit" value="Tạo mới" class="btn btn-primary" />
+                    @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        }
+    </div>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+    }
+</body>
+</html>

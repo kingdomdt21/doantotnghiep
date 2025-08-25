@@ -1,0 +1,57 @@
+.hoctu .table {
+    width: 100%;
+    border-collapse: collapse; /* Gộp viền giữa các ô */
+    margin-top: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    border: 1px solid #6c6868; 
+    
+}
+
+/* Tiêu đề bảng */
+.table th {
+    background-color: #fbfbfb;
+    color: #273d52;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid #6c6868; 
+}
+
+/* Ô dữ liệu */
+.table td {
+    padding: 10px;
+    border: 1px solid #6c6868; 
+    vertical-align: middle;
+
+}
+
+.table button:hover {
+    background-color: #cccccc;
+}
+
+.table button{
+    gap: 20px;
+    display: inline-block;
+    justify-content: center;
+    width: 25%;
+    padding: 5px 5px;
+    background-color: #f3f3f3;
+    color: #273d52;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.table .reset  {
+    background-color: #e74c3c;    
+    color: white;                
+
+}
+.table .reset:hover {
+    background-color: #fb1e1e;
+}
+
+button {
+    width: auto !important;
+    margin-left: 10px !important;
+}

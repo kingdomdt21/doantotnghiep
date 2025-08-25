@@ -1,0 +1,50 @@
+﻿.dashboard {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #eee;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+.section {
+    flex: 1;
+}
+
+.icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.value {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.label {
+    font-size: 20px;
+    color: #777;
+    font-weight: bold;
+}
+.bieudo{
+    padding: 20px;
+}
+.time-filter {
+    margin-bottom: 15px;
+}
+
+    .time-filter button {
+        margin-right: 5px;
+        padding: 6px 12px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .time-filter button:hover {
+            background-color: #0056b3;
+        }

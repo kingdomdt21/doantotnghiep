@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Doantotnghiep.Models.CauIT>
+
+@{
+    ViewBag.active5 = "active";
+    ViewBag.Title = "Câu IT";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+        <h1>Quản lý câu IT</h1>
+        <p>
+            @Html.ActionLink("Tạo mới", "Create", null, new { @class = "btn btn-primary" })
+        </p>
+        <table id="adminTable" class="display table table-bordered" style="margin-top:100px !important;">
+            <thead>
+                <tr>
+                    <th>
+                        Tên Loại
+                    </th>
+                    <th>
+                        Câu
+                    </th>
+                    <th>
+                        Nghĩa
+                    </th>
+                    <th>Chức Năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.LoaiCau1.TenLoai)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Cau)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Nghia)
+                        </td>
+                        <td>
+                            @Html.ActionLink("Sửa", "Edit", new { id = item.ID }, new { @class = "btn btn-primary btn-sm" })
+                            @Html.ActionLink("Chi tiết", "Details", new { id = item.ID }, new { @class = "btn btn-info btn-sm" })
+                            @Html.ActionLink("Xoá", "Delete", new { id = item.ID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>

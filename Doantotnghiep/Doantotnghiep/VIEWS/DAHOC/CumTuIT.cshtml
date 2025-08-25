@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Doantotnghiep.Models.LichSuHocCumTu>
+@{
+    ViewBag.Title = "Cụm Từ IT";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    int id = (int)ViewBag.id;
+}
+<link rel="stylesheet" href="~/css/Note.css">
+<script src="~/js/xuly.js" defer></script>
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Cụm từ đã học", "CumTuIT", "DaHoc")
+</div>
+<div class="hoctu">
+    <div class="ThongTin">
+        <h1>Cụm từ IT đã học được</h1>
+        <input type="text" id="timKiemTu" placeholder="Nhập câu cần tìm">
+        <button>Tìm</button>
+    </div>
+    <hr>
+    <table class="table" id="bangDaHoc" style="width: 100%;">
+        <tr>
+            <th style="width: 300px;">Câu</th>
+            <th style="width: 300px;">Nghĩa</th>
+            <th style="width: 100px;">Loại từ vựng</th>
+            <th style="width: 50px;">Ngày ghi chú</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            if (item.NguoiDungID == id && id != null)
+            {
+                <tr>
+                    <td>@item.CumTuIT.CumTu</td>
+                    <td>@item.CumTuIT.Nghia</td>
+                    <td>@item.CumTuIT.LoaiCumTu1.TenLoai</td>
+                    <td>@item.ThoiGianHoc</td>
+                </tr>
+            }
+        }
+
+    </table>
+
+</div>

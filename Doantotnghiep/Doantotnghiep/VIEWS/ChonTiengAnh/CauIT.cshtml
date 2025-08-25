@@ -1,0 +1,90 @@
+﻿@model IEnumerable<Doantotnghiep.Models.CauIT>
+@{
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    var list = Model.ToList();
+    int sl = ViewBag.sl;
+    int tg = sl * 18;
+    ViewBag.Title = list[0].LoaiCau1.TenLoai;
+    var rnd = new Random();
+}
+<script src="~/js/ChonDapAn.js" defer></script>
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Câu IT", "Index", "CauIT")
+    /@list[0].LoaiCau1.TenLoai
+</div>
+<div id="quizContainer">
+    <!-- Thanh thời gian -->
+    <div id="thoigian" data-time="@tg">
+        <div class="timer" id="timer" style="width: 100%; background-color: #f3f3f3; border: 1px solid #ccc; height: 20px; position: relative;">
+            <div class="timer-fill" id="timerFill" style="background-color: #4caf50; height: 100%; width: 0%; transition: width 1s linear"></div>
+        </div>
+        <div id="timeRemaining" style="text-align: center;">@(tg/60):00</div>
+    </div>
+    @for (int i = 0; i < sl; i++)
+    {
+        <div class="TenTuVung" style="display: none;">@list[i].Cau</div>
+
+        var correctAnswer = list[i].Cau;
+        var usedAnswers = new HashSet<string> { correctAnswer };
+        var wrongAnswers = new List<string>();
+
+        // Lấy đáp án sai không trùng
+        var allOtherAnswers = list
+            .Where(x => x.Cau != correctAnswer)
+            .Select(x => x.Cau)
+            .Distinct()
+            .ToList();
+
+        // Shuffle và chọn 3 đáp án sai
+        var shuffledWrongAnswers = allOtherAnswers.OrderBy(x => rnd.Next()).Take(3).ToList();
+        wrongAnswers.AddRange(shuffledWrongAnswers);
+
+        // Gộp đúng + sai và trộn lại toàn bộ
+        var allAnswers = new List<string>(wrongAnswers) { correctAnswer };
+        var shuffledAnswers = allAnswers.OrderBy(x => rnd.Next()).ToList();
+
+<div class="list-hoc cauHoiItem" data-index="@i" data-correct="@correctAnswer" data-id="@list[i].ID" style="display: @(i == 0 ? "block" : "none")">
+    <span class="NghiaTuVung" style="display: none;">@list[i].Nghia</span>
+    <h1>@list[i].LoaiCau1.TenLoai</h1>
+    <hr />
+    <div class="CauHoi">
+        <i class="fa fa-book"></i>
+        <h2>Câu hỏi: "@list[i].Nghia" nghĩa là gì?</h2>
+        <div id="expEffectContainer-@i"></div>
+    </div>
+
+    <div class="CauTraLoi">
+        @for (int j = 0; j < shuffledAnswers.Count; j++)
+        {
+            <div class="CauTraLoi-Box" onclick="ChonDapAn(this, '@shuffledAnswers[j]', @i)">@shuffledAnswers[j]</div>
+        }
+    </div>
+
+    <div class="KetQua" id="ketQuaDapAn-@i"></div>
+
+    <div class="Test">
+        <div class="button" onclick="kiemTraDapAn('@correctAnswer', @i)">Kiểm tra</div>
+        <button class="Next" id="btnTiep-@i" onclick="hienCauTiepTheo(@i)" disabled>Tiếp</button>
+    </div>
+
+    <div class="example-box" id="ViDuBox-@i" style="display: none;">
+        <div class="example-label">
+            <span>Ví dụ:</span>
+            <div class="example-line"></div>
+        </div>
+        <div class="example-content" style="margin-top: 10px;">
+            <p><strong>📘 Tiếng Anh:</strong> @list[i].Cau</p>
+            <p><strong>📙 Dịch nghĩa:</strong> @list[i].Nghia</p>
+        </div>
+    </div>
+    <div class="Note" id="Ghichu-@list[i].ID">
+        <input type="text" id="ghiChuInput-@list[i].ID" placeholder="Nhập nội dung ghi chú:">
+        <button type="button" id="ghiChuBtn-@list[i].ID" data-controller="CauIT" data-id="@list[i].ID">Ghi chú</button>
+    </div>
+</div>
+
+    }
+    <div id="danhSachDaHocBox" style="margin-top: 20px;"></div>
+    <button id="btnLuuTuDaHoc" onclick="guiTuDaHocLenServer(this)" data-controller="CauIT" style="display: none;">✅ Lưu câu đã học</button>
+</div>

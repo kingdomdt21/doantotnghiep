@@ -1,0 +1,66 @@
+﻿@model Doantotnghiep.Models.NguoiDung
+@{
+    ViewBag.Title = "DoiMatKhau";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+
+
+}
+<script src="~/js/MatKhauMoi.js" defer></script>
+<link href="~/css/capnhattaikhoan.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<div class="CapNhatmk">
+    @using (Html.BeginForm("DoiMatKhau", "MatKhau", FormMethod.Post))
+    {
+        <input type="hidden" name="id" id="user-id" value="@Model.ID" />
+        <div class="ThongTinUser">
+            <table>
+                <tr>
+                    <td colspan="2">
+                        <h2 align="center">Thay đổi mật khẩu</h2>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Nhập mật khẩu cũ</label></td>
+                    <td>
+                        <div class="position-relative">
+                            <input type="password" id="oldpass" placeholder="Mật khẩu cũ">
+                            <i class="far fa-eye position-absolute" id="eye-icon-old"></i>
+                        </div>
+                        <span class="availability-message error" id="errorOldPass"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Nhập mật khẩu mới</label></td>
+                    <td>
+                        <div class="position-relative">
+                            <input type="password" name ="matkhau" id="pass" placeholder="Mật khẩu mới">
+                            <i class="far fa-eye position-absolute" id="eye-icon-new"></i>
+                        </div>
+                        <span class="availability-message error" id="errorNewPass"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label>Xác nhận mật khẩu mới</label></td>
+                    <td>
+                        <div class="position-relative">
+                            <input type="password" id="XacNhanPass" placeholder="Xác nhận mật khẩu mới">
+                            <i class="far fa-eye position-absolute" id="eye-icon-renew"></i>
+                        </div>
+                        <span class="availability-message error" id="errorXacNhanPass"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="Save">
+                        <button type="submit" style="width: auto;" id="btn-CapNhatPass">Cập nhật</button>
+                    </td>
+                </tr>
+            </table>
+
+
+        </div>
+    }
+
+
+</div>
+

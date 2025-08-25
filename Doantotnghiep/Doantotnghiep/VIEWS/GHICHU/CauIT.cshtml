@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Doantotnghiep.Models.GhiChuCau>
+@{
+    ViewBag.Title = "TuVungIT";
+    Layout = "~/Views/Shared/_LayoutHome.cshtml";
+    int? id = (int)ViewBag.id;
+}
+<link rel="stylesheet" href="~/css/Note.css">
+<script src="~/js/xuly.js" defer></script>
+<div class="mucluc">
+    @Html.ActionLink("Trang chủ", "Index", "TrangChu")
+    /@Html.ActionLink("Ghi chú câu", "CauIT", "GhiChu")
+</div>
+<div class="hoctu">
+    <div class="ThongTin">
+        <h1>Tất cả câu đã ghi chú</h1>
+        <input type="text" id="timKiemTu" placeholder="Nhập từ cần tìm">
+        <button>Tìm</button>
+    </div>
+    <hr>
+    <table class="table" id="bangDaHoc" style="width: 100%">
+        <tr>
+            <th style="width: 200px;">Từ vựng</th>
+            <th style="width: 200px;">Nghĩa</th>
+            <th style="width: 100px;">Loại từ vựng</th>
+            <th style="width: 200px;">Nội dung</th>
+            <th style="width: 50px;">Quản lý</th>
+        </tr>
+        @foreach (var item in Model)
+        {
+            if (item.NguoiDungID == id && id != null)
+            {
+                <tr>
+                    <td>@item.CauIT.Cau</td>
+                    <td>@item.CauIT.Nghia</td>
+                    <td>@item.CauIT.LoaiCau1.TenLoai</td>
+                    <td>@item.GhiChu</td>
+                    <td style="text-align: center;">
+                        <button class="reset" data-action="XoaGhiChuCau" data-id="@item.ID">Xóa</button>
+                    </td>
+                </tr>
+            }
+        }
+
+    </table>
+
+
+</div>
+

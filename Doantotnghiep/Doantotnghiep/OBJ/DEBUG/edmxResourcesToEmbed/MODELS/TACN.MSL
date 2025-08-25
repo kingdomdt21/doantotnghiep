@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="TACNModelStoreContainer" CdmEntityContainer="TACNEntities">
+    <EntitySetMapping Name="Admins">
+      <EntityTypeMapping TypeName="TACNModel.Admin">
+        <MappingFragment StoreEntitySet="Admin">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="tenTaiKhoan" ColumnName="tenTaiKhoan" />
+          <ScalarProperty Name="matKhau" ColumnName="matKhau" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CauITs">
+      <EntityTypeMapping TypeName="TACNModel.CauIT">
+        <MappingFragment StoreEntitySet="CauIT">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="LoaiCau" ColumnName="LoaiCau" />
+          <ScalarProperty Name="Cau" ColumnName="Cau" />
+          <ScalarProperty Name="Nghia" ColumnName="Nghia" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CumTuITs">
+      <EntityTypeMapping TypeName="TACNModel.CumTuIT">
+        <MappingFragment StoreEntitySet="CumTuIT">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="LoaiCumTu" ColumnName="LoaiCumTu" />
+          <ScalarProperty Name="CumTu" ColumnName="CumTu" />
+          <ScalarProperty Name="Nghia" ColumnName="Nghia" />
+          <ScalarProperty Name="ViDu" ColumnName="ViDu" />
+          <ScalarProperty Name="NghiaVD" ColumnName="NghiaVD" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LichSuHocCaus">
+      <EntityTypeMapping TypeName="TACNModel.LichSuHocCau">
+        <MappingFragment StoreEntitySet="LichSuHocCau">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="CauID" ColumnName="CauID" />
+          <ScalarProperty Name="ThoiGianHoc" ColumnName="ThoiGianHoc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LichSuHocCumTus">
+      <EntityTypeMapping TypeName="TACNModel.LichSuHocCumTu">
+        <MappingFragment StoreEntitySet="LichSuHocCumTu">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="CumTuID" ColumnName="CumTuID" />
+          <ScalarProperty Name="ThoiGianHoc" ColumnName="ThoiGianHoc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LichSuHocTuVungs">
+      <EntityTypeMapping TypeName="TACNModel.LichSuHocTuVung">
+        <MappingFragment StoreEntitySet="LichSuHocTuVung">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="TuVungID" ColumnName="TuVungID" />
+          <ScalarProperty Name="ThoiGianHoc" ColumnName="ThoiGianHoc" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiCaus">
+      <EntityTypeMapping TypeName="TACNModel.LoaiCau">
+        <MappingFragment StoreEntitySet="LoaiCau">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiCumTus">
+      <EntityTypeMapping TypeName="TACNModel.LoaiCumTu">
+        <MappingFragment StoreEntitySet="LoaiCumTu">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoaiTuVungs">
+      <EntityTypeMapping TypeName="TACNModel.LoaiTuVung">
+        <MappingFragment StoreEntitySet="LoaiTuVung">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+          <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NguoiDungs">
+      <EntityTypeMapping TypeName="TACNModel.NguoiDung">
+        <MappingFragment StoreEntitySet="NguoiDung">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="TenDangNhap" ColumnName="TenDangNhap" />
+          <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+          <ScalarProperty Name="NgaySinh" ColumnName="NgaySinh" />
+          <ScalarProperty Name="AvatarURL" ColumnName="AvatarURL" />
+          <ScalarProperty Name="CapDo" ColumnName="CapDo" />
+          <ScalarProperty Name="DiemKinhNghiem" ColumnName="DiemKinhNghiem" />
+          <ScalarProperty Name="NgayDangKy" ColumnName="NgayDangKy" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TuVungITs">
+      <EntityTypeMapping TypeName="TACNModel.TuVungIT">
+        <MappingFragment StoreEntitySet="TuVungIT">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="LoaiTuVung" ColumnName="LoaiTuVung" />
+          <ScalarProperty Name="TuVung" ColumnName="TuVung" />
+          <ScalarProperty Name="PhatAm" ColumnName="PhatAm" />
+          <ScalarProperty Name="Nghia" ColumnName="Nghia" />
+          <ScalarProperty Name="ViDu" ColumnName="ViDu" />
+          <ScalarProperty Name="NghiaVD" ColumnName="NghiaVD" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GhiChuCaus">
+      <EntityTypeMapping TypeName="TACNModel.GhiChuCau">
+        <MappingFragment StoreEntitySet="GhiChuCau">
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="CauID" ColumnName="CauID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GhiChuCumTus">
+      <EntityTypeMapping TypeName="TACNModel.GhiChuCumTu">
+        <MappingFragment StoreEntitySet="GhiChuCumTu">
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="CumTuID" ColumnName="CumTuID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="GhiChuTuVungs">
+      <EntityTypeMapping TypeName="TACNModel.GhiChuTuVung">
+        <MappingFragment StoreEntitySet="GhiChuTuVung">
+          <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+          <ScalarProperty Name="TuVungID" ColumnName="TuVungID" />
+          <ScalarProperty Name="NguoiDungID" ColumnName="NguoiDungID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

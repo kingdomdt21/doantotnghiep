@@ -1,0 +1,252 @@
+
+.mucluc{
+   
+    text-align: left;
+    text-align: left; /* Căn văn bản về trái */
+    margin-left: 0;   /* Loại bỏ khoảng cách bên trái */
+    padding-left: 0;  /* Đảm bảo sát mép trái */
+    margin-bottom: 5px;
+    margin-top: 1px;
+   
+}
+.mucluc a {
+    color: #363232;
+    text-decoration: none; /*xóa gạch chân*/
+    transition: color 0.3s ease;
+}
+
+
+.level-kinhnghiem {
+    display: flex;        
+    gap: 20px;    
+    justify-content: flex-end;       
+   
+}
+
+/* Nội dung level kinhnghiem */
+.kinhnghiem {
+    width: 220px;  /* Độ rộng cố định */
+    height: 50px; /* Chiều cao cố định */
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px; /* Bo góc */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 10px;
+    gap: 5px;
+}
+.level{
+    width: 150px;  /* Độ rộng cố định */
+    height: 50px; /* Chiều cao cố định */
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px; /* Bo góc */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 10px;
+    gap: 5px;
+}
+
+.level div {
+    text-align: center;
+
+}
+.kinhnghiem div {
+    text-align: center;
+}
+
+
+/* Nội dung học từ vựng */
+.hoctu .ThongTin{
+    display: flex;
+   
+
+}
+
+.ThongTin input{
+    margin-left: auto;
+    outline: none; /* ẩn viền khi nhấn vào */
+    padding: 10px;
+    width: 200px;
+    font-size: 15px;
+    color: rgb(1, 1, 1);
+}
+.hoctu {
+    margin-bottom: 20px;
+    width: 100%;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.hoctu h1 {
+    color: #273d52;
+    margin-bottom: 5px;
+    
+}
+
+.hoctu hr {
+    
+    border: 0;
+    height: 0.5px;
+    background-color: #b5b0b0;
+    margin: 10px 0;
+    margin-bottom: 20px;
+}
+.hoctu p{
+    line-height: 2.0;
+    margin-bottom: 20px;
+}
+.luaChon {
+    display: flex;
+    gap: 20px;
+}
+
+
+.hoctu label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+.soluongTu {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 5px;
+}
+.hinhThucTraLoi  {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 5px;
+}
+.hoctu  select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 10px;
+    display: block;
+    width: 70px;
+    cursor:pointer;
+}
+.hinhThucTraLoi select {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 10px;
+    display: block;
+    width: 180px;
+    cursor:pointer;
+}
+
+/* bắt đầu học */
+.BaiHoc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px; /* Khoảng cách giữa các ô */
+    background-color: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+    .BaiHoc > div {
+        background-color: white;
+        border: 1px solid #ddd;
+        padding: 30px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+/* Căn chỉnh phần tiêu đề */
+.BaiHoc .header {
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content:space-between; /* Chữ sát trái, icon sát chữ */
+    gap: 40px; /* Giảm khoảng cách giữa a và icon */
+    margin-top: -40px;
+    margin-bottom: -20px; /* Giảm khoảng cách giữa header và nội dung bên dưới */
+
+}
+.BaiHoc .NoiDung {
+    text-align: justify;
+    line-height: 2.0;
+    margin-bottom: 10px;
+    flex: 1;
+}
+
+
+.BaiHoc a {
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: -20px;
+    color: #273d52;
+    text-align: left; 
+}
+
+.BaiHoc i {
+    font-size: 16px;
+    color: #dadf4c;
+
+}
+.BaiHoc hr{
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Định dạng nút */
+    .BaiHoc button {
+        margin-top: auto;
+        background-color: rgb(51, 62, 108);
+        border: 2px solid rgb(247, 245, 245);
+        border-radius: 5px;
+        padding: 10px 15px;
+        font-size: 16px;
+        cursor: pointer;
+        max-width: 200px;
+        width: fit-content;
+    }
+
+.BaiHoc button:hover {
+    background-color: #374881;
+}
+
+#expEffectContainer {
+    position: fixed;
+    bottom: 100px;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.exp-bubble {
+    position: absolute;
+    bottom: 0;
+    color: #00c853;
+    font-size: 24px;
+    font-weight: bold;
+    animation: floatUp 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+}

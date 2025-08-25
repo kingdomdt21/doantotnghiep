@@ -1,0 +1,148 @@
+﻿@model Doantotnghiep.Models.CauIT
+
+@{
+    ViewBag.Title = "Delete";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Delete CauIT</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8d7da; /* Màu đỏ nhạt */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #dc3545; /* Viền đỏ */
+        }
+
+        h2 {
+            text-align: center;
+            color: #dc3545;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            text-align: center;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            text-align: center;
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .details-group {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .details-label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .details-value {
+            font-size: 15px;
+            color: #555;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+            .btn-danger:hover {
+                background-color: #c82333;
+            }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+            .btn-secondary:hover {
+                background-color: #5a6268;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Xoá câu IT</h2>
+        <h3>Bạn có chắc chắn muốn xóa mục này?</h3>
+        <h4>Thông tin chi tiết</h4>
+        <hr />
+
+        <div class="details-group">
+            <span class="details-label">@Html.DisplayName("Câu")</span>
+            <div class="details-value">@Html.DisplayFor(model => model.Cau)</div>
+        </div>
+
+        <div class="details-group">
+            <span class="details-label">@Html.DisplayName("Nghĩa")</span>
+            <div class="details-value">@Html.DisplayFor(model => model.Nghia)</div>
+        </div>
+
+        <div class="details-group">
+            <span class="details-label">@Html.DisplayName("Tên loại")</span>
+            <div class="details-value">@Html.DisplayFor(model => model.LoaiCau1.TenLoai)</div>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            <div class="btn-container">
+                <input type="submit" value="Xoá" class="btn btn-danger" />
+                @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+            </div>
+        }
+    </div>
+</body>
+</html>
